@@ -2064,6 +2064,7 @@ function viewProjects(){
    ============================================================ */
 function openProject(key){
   if (!state.data || !state.data.projects.some(p => p.key === key)) return;
+  if (galleryCache[key] && galleryCache[key].failed) delete galleryCache[key];
   if (state.projectKey !== key) state.projectTab = "rfis";
   state.projectKey = key;
   go("project");
@@ -2603,20 +2604,30 @@ async function ddGraphQL(query, variables){
   }
 }
 
-async function ddLatestPlanId(projectId, groupName){
+async function ddPhotoPlans(projectId, groupName){
   const q = `
-    query GetProjectPlans($projectId: ID!) {
+    query GetProjectPlans($projectId: ID!, $after: String) {
       project(id: $projectId) {
-        id
-        plans(first: 100) { edges { node { id name __typename dateCreation } } }
+        plans(first: 100, after: $after) {
+          pageInfo { hasNextPage endCursor }
+          edges { node { id name __typename dateCreation } }
+        }
       }
     }`;
-  const data = await ddGraphQL(q, { projectId });
-  const edges = (data && data.project && data.project.plans && data.project.plans.edges) || [];
-  const plans = edges.map(e => e && e.node)
-    .filter(n => n && n.__typename === "ProgressPhotoPlan" && String(n.name).trim() === String(groupName).trim())
-    .sort((a,b) => (Date.parse(b.dateCreation) || 0) - (Date.parse(a.dateCreation) || 0));
-  return plans.length ? plans[0].id : null;
+  const want = String(groupName).trim().toLowerCase();
+  const found = [];
+  let after = null;
+  for (let page = 0; page < 10; page++){
+    const data = await ddGraphQL(q, { projectId, after });
+    const conn = data && data.project && data.project.plans;
+    ((conn && conn.edges) || []).forEach(e => {
+      const n = e && e.node;
+      if (n && n.__typename === "ProgressPhotoPlan" && String(n.name).trim().toLowerCase() === want) found.push(n);
+    });
+    if (!conn || !conn.pageInfo || !conn.pageInfo.hasNextPage) break;
+    after = conn.pageInfo.endCursor;
+  }
+  return found.sort((a,b) => (Date.parse(b.dateCreation) || 0) - (Date.parse(a.dateCreation) || 0));
 }
 
 async function ddPlanPhotos(planId, first){
@@ -2660,12 +2671,16 @@ async function loadGallery(key){
     } else if (CONFIG.droneMode === "off"){
       fallback("Live DroneDeploy captures load here in production.");
     } else {
-      const planId = await ddLatestPlanId(dd.projectId, dd.group);
-      if (!planId){
+      const plans = await ddPhotoPlans(dd.projectId, dd.group);
+      if (!plans.length){
         fallback(`No “${dd.group}” photo group found in DroneDeploy.`);
       } else {
-        const out = await ddPlanPhotos(planId, 30);
-        if (out.urls.length){
+        let out = null;
+        for (const plan of plans.slice(0, 5)){
+          out = await ddPlanPhotos(plan.id, 30);
+          if (out.urls.length) break;
+        }
+        if (out && out.urls.length){
           g.status = "ready";
           g.photos = out.urls;
           g.date = out.latest ? fmtDate(new Date(out.latest)) : "";
@@ -2675,7 +2690,9 @@ async function loadGallery(key){
       }
     }
   } catch(err){
+    console.warn(`DroneDeploy load failed for ${key}:`, err);
     fallback("DroneDeploy couldn’t be reached from this preview.");
+    g.failed = true;   // retried the next time someone opens this project, not on every redraw
   }
   renderGalleryFor(key);
 }
@@ -2685,7 +2702,7 @@ function galleryInner(key){
   const label = t => `<span class="gallery-label">${esc(t)}</span>`;
   if (!g || g.status === "loading"){
     return label("DroneDeploy") +
-      `<div class="gallery-overlay" role="status"><span class="gallery-spinner" aria-hidden="true"></span><span>Loading the latest site captures…</span></div>`;
+      `<div class="gallery-overlay" role="status"><span class="gallery-spinner" aria-hidden="true"></span><span>Loading Drone Deploy Media...</span></div>`;
   }
   if (g.photos.length){
     const n = g.photos.length;
