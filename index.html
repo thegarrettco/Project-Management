@@ -735,6 +735,160 @@ textarea.draft:disabled{background:var(--surface-2);color:var(--muted)}
 .empty strong{display:block;color:var(--heading);font-size:1rem;margin-bottom:.25rem}
 
 /* ============================================================
+   v0.7: PROJECT HERO, SECTIONS, TIMELINE, PROCORE TOOLS
+   ============================================================ */
+.filters .spacer{flex:1}
+table.data tr.strong-row td{background:var(--surface-3);font-weight:600}
+/* Project hero */
+.proj-hero{
+  background:var(--chrome-bg);color:#fff;border-radius:18px;
+  padding:1.6rem 1.85rem;margin-bottom:1.1rem;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;
+}
+.proj-hero h2{margin:0;font-size:2rem;line-height:1.15;color:#fff;font-weight:700}
+.proj-meta{margin:.4rem 0 .9rem;color:rgba(255,255,255,.72);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+.proj-meta span + span{position:relative}
+.proj-meta span + span::before{content:"";position:absolute;left:-.6rem;top:50%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);transform:translateY(-50%)}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.hero-pill{font-size:.74rem;font-weight:600;padding:.24rem .7rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;white-space:nowrap}
+.hero-pill.neg{background:rgba(255,120,120,.18);border-color:rgba(255,160,160,.5)}
+.hero-pill.pos{background:rgba(127,212,154,.15);border-color:rgba(127,212,154,.5)}
+.hero-pill.warn{background:rgba(253,184,43,.2);border-color:rgba(253,184,43,.6)}
+.proj-hero-right{display:flex;align-items:center;gap:1.4rem}
+.proj-hero-actions{display:flex;flex-direction:column;gap:.45rem;align-items:stretch}
+.proj-hero .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.proj-hero .btn-secondary:hover{background:rgba(255,255,255,.1)}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) calc(var(--p) * 1%), rgba(255,255,255,.14) 0)}
+.ring > div{width:82px;height:82px;border-radius:50%;background:#173450;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring strong{font-size:1.35rem;color:#fff}
+.ring span{font-size:.66rem;color:rgba(255,255,255,.7);margin-top:.1rem}
+
+/* Section tabs */
+.sec-tabs{display:flex;gap:.15rem;border-bottom:1px solid var(--border-strong);margin:0 0 1.5rem;overflow-x:auto;scrollbar-width:thin}
+.sec-tab{border:0;background:transparent;padding:.75rem 1rem;font-size:.9rem;font-weight:500;color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;gap:.45rem;align-items:center}
+.sec-tab:hover{color:var(--heading)}
+.sec-tab.active{color:var(--accent-text);border-bottom-color:var(--blue);font-weight:600}
+.sec-count{font-size:.68rem;font-weight:700;background:var(--gold);color:#1e1e1e;border-radius:999px;padding:0 .45rem;line-height:1.55}
+
+/* Timeline */
+.tl{position:relative;height:150px;margin:.25rem 1.5rem 0}
+.tl-track{position:absolute;left:0;right:0;top:76px;height:6px;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border)}
+.tl-done{position:absolute;left:0;top:76px;height:6px;border-radius:999px;background:var(--blue);opacity:.45}
+.tl-zone{position:absolute;top:68px;height:22px;border-radius:6px;opacity:.9}
+.tl-zone.pos{background:var(--pos-soft);box-shadow:inset 0 0 0 1px rgba(11,93,30,.18)}
+.tl-zone.neg{background:var(--neg-soft);box-shadow:inset 0 0 0 1px rgba(139,0,0,.2)}
+.tl-line{position:absolute;top:62px;height:34px;width:0;margin-left:-1.5px;border-left:3px solid var(--heading);border-radius:2px}
+.tl-line.prime{border-color:var(--gold)}
+.tl-line.bank{border-left:3px dotted var(--neg)}
+.tl-line.today{top:20px;height:112px;border-left:2px dashed var(--blue);margin-left:-1px;opacity:.7}
+.tl-today{position:absolute;top:0;transform:translateX(-50%);font-size:.68rem;font-weight:700;color:var(--accent-text);background:var(--surface);padding:0 .3rem}
+.tl-dot{position:absolute;top:72px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--blue);z-index:2}
+.tl-dot.done{background:var(--pos);border-color:var(--pos)}
+.tl-dot.late{border-color:var(--neg);background:var(--neg-soft)}
+.tl-lab{position:absolute;transform:translateX(-50%);font-size:.68rem;line-height:1.25;text-align:center;white-space:nowrap;color:var(--muted)}
+.tl-lab strong{color:var(--heading);font-weight:600}
+.tl-lab.up{bottom:calc(150px - 66px)}
+.tl-lab.dn{top:94px}
+.tl-lab.l{transform:none;text-align:left}
+.tl-lab.r{transform:translateX(-100%);text-align:right}
+.tl-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.78rem;color:var(--muted);margin-top:.6rem;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:.4rem}
+.sw{display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--heading)}
+.sw.today{border-left:2px dashed var(--blue);background:transparent;width:0}
+.sw.prime{background:var(--gold)}
+.sw.bank{background:transparent;border-left:3px dotted var(--neg);width:0}
+.sw.dot{width:11px;height:11px;border-radius:50%;border:3px solid var(--neg);background:var(--neg-soft)}
+
+/* Lists on Today and the project page */
+.rep-list > * + *{border-top:1px solid var(--border)}
+.rep-row{display:flex;justify-content:space-between;gap:.75rem;align-items:center;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:.7rem .55rem;border-radius:10px;font-size:.88rem}
+.rep-row:hover{background:var(--surface-2)}
+.rep-pills{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.ev-row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.62rem 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.ev-row:last-child{border-bottom:0}
+.ev-date{font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums}
+.ev-row .proj-tag{margin-left:.35rem}
+
+/* Phase grid */
+table.data.phase-grid td{min-width:92px}
+.ph-v{font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--heading)}
+.ph-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:.3rem}
+.ph-bar span{display:block;height:100%;background:var(--blue);border-radius:999px}
+.ph-bar.full span{background:var(--pos)}
+
+.tl-list{display:none;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+@media (max-width:520px){
+  .tl-lab{display:none}
+  .tl{height:120px}
+  .tl-list{display:flex}
+}
+
+.tl-list{display:none;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+@media (max-width:520px){
+  .tl-lab{display:none}
+  .tl{height:120px}
+  .tl-list{display:flex}
+}
+
+.card-line{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;font-size:.8rem;color:var(--muted);margin:0 0 .9rem}
+@media (max-width:900px){
+  .proj-hero{grid-template-columns:1fr;padding:1.3rem}
+  .proj-hero h2{font-size:1.55rem}
+  .proj-hero-right{justify-content:space-between}
+  .proj-hero-actions{flex-direction:row;flex-wrap:wrap}
+  .ring{width:84px;height:84px}
+  .ring > div{width:66px;height:66px}
+  .tl{margin:.25rem .5rem 0}
+  .tl-lab{font-size:.62rem}
+}
+
+/* Procore tool panels */
+.metrics.sub-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 1rem}
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+table.data.mini{min-width:0;font-size:.82rem}
+table.data.mini th,table.data.mini td{padding:.45rem .7rem}
+.neg-text{color:var(--neg);font-weight:600}
+.pos-text{color:var(--pos);font-weight:600}
+table.data.budget{font-size:.8rem;min-width:1100px}
+table.data.budget th{white-space:normal;line-height:1.25;vertical-align:bottom;text-align:right}
+table.data.budget th:first-child{text-align:left;min-width:190px}
+
+.pipeline-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
+.pipe{position:relative;background:var(--surface-2);border-radius:12px;padding:.7rem .85rem;border-top:3px solid var(--border-strong)}
+.pipe.yours{border-top-color:var(--blue);background:var(--accent-soft)}
+.pipe.done{border-top-color:var(--pos)}
+.pipe-k{font-size:.74rem;color:var(--muted);line-height:1.3}
+.pipe-v{font-size:1.35rem;font-weight:700;color:var(--heading);line-height:1.2;margin-top:.2rem}
+.pipe-s{font-size:.78rem;color:var(--heading);font-variant-numeric:tabular-nums}
+
+.stackbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2);gap:2px}
+.seg{display:inline-block;min-width:3px}
+.seg.wr{background:var(--gold)}
+.seg.rfr{background:var(--blue)}
+.seg.na{background:var(--neg)}
+.seg.rtc{background:#5aa7d6}
+.seg.cl{background:var(--pos);opacity:.55}
+.punch-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.76rem;color:var(--muted);margin-bottom:.7rem}
+.punch-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.punch-legend .seg{width:12px;height:10px;border-radius:3px}
+
+.log-week{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:1rem}
+.log-week .day{font-size:.72rem;font-weight:700;padding:.25rem .5rem;border-radius:8px}
+.log-week .day.done{background:var(--pos-soft);color:var(--pos)}
+.log-week .day.miss{background:var(--neg-soft);color:var(--neg)}
+.log-week .small{margin-left:.4rem}
+.log-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.25rem;margin-top:1.25rem}
+.log-block .block-title{margin-bottom:.35rem}
+.log-block .log-notes{font-size:.84rem}
+
+.todo-text .tag{margin-right:.3rem}
+@media (max-width:900px){
+  .log-cols{grid-template-columns:1fr}
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width:1150px){
@@ -1306,7 +1460,6 @@ const PROMPTS = [
   { title:"Change Order Draft",  sop:"8.3.11", text:(p)=>`Using the attached field tickets and the email thread with [Sub] on ${p}, draft a change order per SOP 8.3.11. Check pricing against the unit rates in their subcontract and against prior COs on this job. List anything that looks out of scope, duplicated or unsupported. When it’s ready, submit it to my approval queue.` },
   { title:"Pay App Review",      sop:"8.1.13", text:(p)=>`Review [Sub]’s pay app #[n] for ${p}. Reconcile against the approved SOV, prior billings, approved COs, retainage terms, lien waiver status and COI status. Compare % complete to the latest daily logs and site captures. Return an exceptions list and a recommended approve / hold / adjust amount.` },
   { title:"RFI Draft",           sop:"8.5.02", text:(p)=>`The superintendent on ${p} reports: [field issue]. Find the relevant drawing sheets and spec sections, then draft an RFI per SOP 8.5.02 with the question, references, a proposed solution, and the schedule impact if unanswered in 5 days. Submit it to my approval queue.` },
-  { title:"Cost at Complete",    sop:"8.4.04", text:(p)=>`Build this month’s Cost at Complete for ${p} from the Sage job cost export, open commitments and pending change events. Show variance to last month by cost code and explain any movement over $[threshold].` },
   { title:"Back Charge Package", sop:"8.3.15", text:(p)=>`Assemble a back-charge package against [Sub] on ${p} for [issue]: relevant contract clauses, notices sent, daily log entries, photos, and a cost calculation. Draft the notice letter and submit it to my approval queue.` },
   { title:"Meeting Minutes",     sop:"8.2.05", text:(p)=>`From the attached Teams transcript for ${p}, write minutes using the Procore meeting template: decisions, action items with owner and due date, and open items carried forward.` }
 ];
@@ -1413,6 +1566,126 @@ const FALLBACK_RENDERINGS = {
 };
 const GALLERY_PLACEHOLDER = "https://static.wixstatic.com/media/4f7dd4_1d0a37bcff554582b2b4220b84dc3a34~mv2.png?w=1200&q=80";
 
+
+/* ============================================================
+   PROCORE PROJECT DATA (v0.7)
+   Sample records shaped like the Procore tools a project team
+   works in every day. In production the Worker reads each one
+   from the Procore API under the signed-in user's permissions.
+
+   Project Management ... RFIs, Submittals (with the submittal
+                          schedule: required on-site date, lead time,
+                          drop-dead date), Drawings and Specifications,
+                          Meetings, Correspondence
+   Schedule ............. master schedule milestones against the
+                          baseline, 3-week lookahead, change requests
+   Quality and Safety ... Inspections, Observations, Punch List
+                          (Procore punch workflow), Incidents, Action Plans
+   Field ................ Daily Log (every section), T&M Tickets
+   Financials ........... Change Events -> RFQs -> PCOs -> CCOs,
+                          Commitments with insurance compliance,
+                          Subcontractor Invoicing with lien waivers,
+                          Prime Contract and owner pay apps, Budget
+   Directory ............ contacts and insurance expirations
+   ============================================================ */
+
+/* Job numbers, unit counts and the prime contract's completion dates (day offsets from today) */
+const PROJECT_EXT = {
+  fillmore:      { jobNo:"23-002", units:196, ms:{ est:410, substantial:430, final:470 } },
+  parkerii:      { jobNo:"23-012", units:248, ms:{ est:220, substantial:250, final:285 } },
+  knoxville:     { jobNo:"23-009", units:151, ms:{ est:520, substantial:505, final:545 } },
+  forumii:       { jobNo:"23-001", units:264, ms:{ est:95,  substantial:110, final:140 } },
+  uptowncommons: { jobNo:"24-003", units:286, ms:{ est:40,  substantial:70,  final:100 } },
+  emblemmesa:    { jobNo:"23-005", units:315, ms:{ est:130, substantial:150, final:180 } }
+};
+
+/* Master schedule milestones from the Procore Schedule tool: current vs. baseline */
+const TURNOVERS = {
+  fillmore: [
+    { name:"Building 1 Turnover", cur:250, base:250 }, { name:"Building 2 Turnover", cur:285, base:285 },
+    { name:"Clubhouse Turnover",  cur:300, base:300 }, { name:"Building 3 Turnover", cur:320, base:320 },
+    { name:"Building 4 Turnover", cur:362, base:358 }, { name:"Final Completion",    cur:410, base:406, full:true }
+  ],
+  parkerii: [
+    { name:"Building A Turnover", cur:95,  base:95 },  { name:"Clubhouse Turnover",  cur:120, base:120 },
+    { name:"Building B Turnover", cur:150, base:150 }, { name:"Building C Turnover", cur:185, base:185 },
+    { name:"Final Completion",    cur:220, base:220, full:true }
+  ],
+  knoxville: [
+    { name:"Building 1 Turnover", cur:330, base:325 }, { name:"Building 2 Turnover", cur:380, base:371 },
+    { name:"Pool Turnover",       cur:400, base:400 }, { name:"Building 3 Turnover", cur:430, base:421 },
+    { name:"Building 4 Turnover", cur:470, base:461 }, { name:"Final Completion",    cur:520, base:511, full:true }
+  ],
+  forumii: [
+    { name:"Building 3 Turnover", cur:30,  base:27 },  { name:"Building 4 Turnover", cur:55,  base:52 },
+    { name:"Building 5 Turnover", cur:75,  base:75 },  { name:"Final Completion",    cur:95,  base:92, full:true }
+  ],
+  uptowncommons: [
+    { name:"Clubhouse Turnover",  cur:-45, base:-45 }, { name:"Building 4 Turnover", cur:-20, base:-18 },
+    { name:"Building 5 Turnover", cur:6,   base:8 },   { name:"Final Completion",    cur:40,  base:42, full:true }
+  ],
+  emblemmesa: [
+    { name:"Building 5 Turnover", cur:20,  base:20 },  { name:"Building 6 Turnover", cur:55,  base:55 },
+    { name:"Building 7 Turnover", cur:80,  base:80 },  { name:"Site and Amenities",  cur:110, base:110 },
+    { name:"Final Completion",    cur:130, base:130, full:true }
+  ]
+};
+
+const BUILDING_PHASES = ["Slab", "Framing", "Rough-in", "Drywall", "Finishes", "Exterior"];
+const PHASE_WINDOWS = [[0,.12],[.10,.38],[.30,.55],[.50,.72],[.66,.96],[.40,.92]];
+const PHASE_TRADES = { Slab:"Concrete", Framing:"Framing", "Rough-in":"Plumbing", Drywall:"Drywall", Finishes:"Painting", Exterior:"Roofing" };
+const PHASE_WORK = {
+  Slab:["Underslab plumbing and pour"], Framing:["Wall framing, levels 2 and 3","Roof trusses and sheathing"],
+  "Rough-in":["Plumbing and HVAC rough-in","Electrical rough-in and low voltage"], Drywall:["Hang and tape","Level 5 finish at corridors"],
+  Finishes:["Cabinets and countertops","Flooring and trim","Paint and final clean"], Exterior:["Windows and WRB","Siding and stucco"]
+};
+const SHEET_POOL = [
+  ["A-201","Building Elevations"], ["A-301","Unit Plans, Type A"], ["A-302","Unit Plans, Type B"], ["A-501","Wall Sections"],
+  ["A-601","Door and Window Schedules"], ["S-201","Framing Plans"], ["M-201","Mechanical Plans, Level 2"], ["P-301","Plumbing Risers"],
+  ["E-201","Electrical Plans, Level 2"], ["C-101","Grading Plan"], ["L-101","Landscape Plan"], ["FP-101","Fire Protection Plan"]
+];
+const INSPECTION_TEMPLATES = {
+  Slab:"Concrete pre-pour checklist", Framing:"Framing pre-cover inspection", "Rough-in":"MEP rough-in (4-way) pre-cover",
+  Drywall:"Fire-rated assembly inspection", Finishes:"Unit turnover readiness", Exterior:"Building envelope and WRB"
+};
+const OBSERVATION_POOL = [
+  ["Safety","Guardrail missing at the stair 2 landing","High"], ["Safety","Ladder not tied off at the east elevation","High"],
+  ["Safety","No fire extinguisher at the hot work area","Medium"], ["Quality","Window flashing lapped wrong at the east elevation","High"],
+  ["Quality","Shear wall nail spacing exceeds spec at the garage openings","Medium"], ["Quality","Tub surround caulk joints incomplete","Low"],
+  ["Housekeeping","Framing debris in the breezeway","Low"], ["Housekeeping","Material staged in the fire lane","Medium"]
+];
+const PUNCH_POOL = ["Touch-up paint at the unit entry","Adjust cabinet door alignment","Replace a cracked outlet cover","Caulk the tub surround",
+  "Re-hang the closet door","Clean the window tracks","Install missing base shoe","Repair drywall damage in the corridor","Adjust the HVAC register","Secure a loose handrail"];
+const ACTION_PLANS = [
+  ["Building envelope and waterproofing QA", 9, ["Exterior","Framing"]], ["Fire-rated assemblies and firestopping", 7, ["Drywall","Rough-in"]],
+  ["Concrete pre-pour verification", 6, ["Slab"]], ["Unit turnover readiness", 10, ["Finishes"]], ["Roofing installation QA", 8, ["Exterior","Framing"]]
+];
+const MEETING_ITEMS_TGC = ["Send the updated RFI log to the design team", "Provide the 3-week lookahead to the owner", "Confirm the fire alarm final with the city",
+  "Walk the corridor soffits with the MEP engineer", "Schedule the elevator inspection", "Circulate the updated submittal log"];
+const MEETING_ITEMS_SUB = ["Confirm the window delivery date", "Price the added downspout tie-ins", "Resubmit the site lighting fixture cut sheets", "Provide a manpower recovery plan"];
+const MEETING_ITEMS_DESIGN = ["Issue the revised unit finish schedule", "Respond on the pool deck finish", "Confirm the corridor soffit height", "Issue the revised door hardware schedule"];
+const DELIVERY_POOL = ["Window package", "Drywall, 4 trucks", "Kitchen cabinets", "Roof trusses", "Appliances", "Plumbing fixtures", "Lumber package", "Electrical gear"];
+const TM_POOL = ["Patch and repair after the owner’s low-voltage install", "Extra cleanup after the storm", "Relocate the temporary power pole",
+  "Added blocking for owner-selected fixtures", "Re-route the sleeve at the corridor wall"];
+
+const SECTION_TABS = {
+  pm:         [["rfis","RFIs"], ["submittals","Submittals"], ["drawings","Drawings and Specs"], ["meetings","Meetings"], ["correspondence","Correspondence"]],
+  qs:         [["inspections","Inspections"], ["observations","Observations"], ["punch","Punch List"], ["incidents","Incidents"], ["actionplans","Action Plans"]],
+  field:      [["dailylog","Daily Log"], ["tm","T&M Tickets"]],
+  financials: [["changes","Change Management"], ["commitments","Commitments"], ["invoicing","Subcontractor Invoicing"], ["prime","Prime Contract"], ["budget","Budget"]]
+};
+const PROJECT_SECTIONS = [
+  ["overview","Overview"], ["pm","Project Management"], ["schedule","Schedule"], ["qs","Quality and Safety"],
+  ["field","Field"], ["financials","Financials"], ["directory","Directory"]
+];
+/* Where each open item type lives on the project page */
+const ITEM_HOME = {
+  "RFI":["pm","rfis"], "Submittal":["pm","submittals"], "Drawings":["pm","drawings"], "Meeting":["pm","meetings"], "Correspondence":["pm","correspondence"],
+  "Schedule":["schedule",null], "Inspection":["qs","inspections"], "Observation":["qs","observations"], "Punch":["qs","punch"], "Incident":["qs","incidents"],
+  "Action plan":["qs","actionplans"], "Daily log":["field","dailylog"], "T&M ticket":["field","tm"],
+  "Change event":["financials","changes"], "Commitment":["financials","commitments"], "Invoice":["financials","invoicing"], "Owner pay app":["financials","prime"]
+};
+
 /* ============================================================
    HELPERS
    ============================================================ */
@@ -1482,6 +1755,7 @@ const ICONS = {
   deadlines:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
   correspondence:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   ask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  items:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   activity:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
   connections:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
 };
@@ -1570,7 +1844,8 @@ async function liveFetch(path, opts){
    STATE
    ============================================================ */
 function freshChat(){ return { messages:[], busy:false, mode:null, draft:"" }; }
-function freshFilters(){ return { qProject:"all", qType:"all", dType:"all", cProject:"all", cShow:"all" }; }
+function freshFilters(){ return { qProject:"all", qType:"all", dType:"all", cProject:"all", cShow:"all", iScope:"mine", iProject:"all", iTool:"all" }; }
+function freshSubTabs(){ return { pm:"rfis", qs:"inspections", field:"dailylog", financials:"changes" }; }
 const state = {
   user:null, data:null, view:"today",
   openId:null, lastFocus:null, noteMode:null,
@@ -1580,6 +1855,7 @@ const state = {
   projectKey:null, projectTab:"rfis",   // project page: which project, which Procore tab
   corrForm:null,                        // the New Draft / Draft reply form on the Correspondence page
   corrSeq:0,
+  projectSection:"overview", subTab: freshSubTabs(),   // project page: section and the tool inside it
   chat: freshChat()
 };
 function isCorp(){ return !!(state.user && state.user.access === "corporate"); }
@@ -1594,7 +1870,8 @@ function logActivity(entry){ state.data.activity.unshift(Object.assign({ when:`T
 function navItems(){
   return [
     { id:"today",          label:"Today",                                  icon:"today" },
-    { id:"approvals",      label: isCorp() ? "In Review" : "Approvals",    icon: isCorp() ? "review" : "approvals", badge: !isCorp() },
+    { id:"items",          label: isCorp() ? "All Open Items" : "My Open Items", icon:"items", badge: isCorp() ? 0 : (s => s.overdue + s.week)(itemsSummary(myItems(allOpenItems()))) },
+    { id:"approvals",      label: isCorp() ? "In Review" : "Approvals",    icon: isCorp() ? "review" : "approvals", badge: isCorp() ? 0 : state.data.queue.filter(q => q.status === "pending").length },
     { id:"projects",       label: isCorp() ? "All Projects" : "My Projects", icon:"projects" },
     { id:"deadlines",      label:"Deadlines",                              icon:"deadlines" },
     { id:"correspondence", label:"Correspondence",                         icon:"correspondence" },
@@ -1636,7 +1913,7 @@ async function signIn(userId, btn){
       user, data, view:"today", openId:null, noteMode:null, verify:{},
       filters: freshFilters(),
       askProject: data.projects[0].key,
-      projectKey:null, projectTab:"rfis",
+      projectKey:null, projectTab:"rfis", projectSection:"overview", subTab:freshSubTabs(),
       corrForm:null,
       chat: freshChat()
     });
@@ -1657,7 +1934,7 @@ async function signIn(userId, btn){
 
 function signOut(){
   closeDrawer(true);
-  Object.assign(state, { user:null, data:null, view:"today", openId:null, noteMode:null, verify:{}, projectKey:null, projectTab:"rfis", corrForm:null, chat:freshChat() });
+  Object.assign(state, { user:null, data:null, view:"today", openId:null, noteMode:null, verify:{}, projectKey:null, projectTab:"rfis", projectSection:"overview", subTab:freshSubTabs(), corrForm:null, chat:freshChat() });
   $("#shellView").hidden = true;
   $("#loginView").hidden = false;
   window.scrollTo(0,0);
@@ -1692,7 +1969,6 @@ function renderScopeChips(){
 }
 
 function renderNav(){
-  const pending = state.data.queue.filter(q => q.status === "pending").length;
   const foot = isCorp()
     ? "View-only access to every project. Project teams approve drafts."
     : "Claude prepares. You decide. Procore stays the system of record.";
@@ -1700,7 +1976,7 @@ function renderNav(){
     if (n.sep) return `<div class="nav-sep" role="separator"></div>`;
     const active = state.view === n.id;
     const parent = n.id === "projects" && state.view === "project";
-    const badge = n.badge && pending ? `<span class="nav-badge" aria-label="${pending} waiting">${pending}</span>` : "";
+    const badge = n.badge ? `<span class="nav-badge" aria-label="${n.badge} need attention">${n.badge}</span>` : "";
     return `<button type="button" class="nav-item${active ? " active" : ""}${parent ? " active-parent" : ""}" data-action="nav" data-view="${n.id}"${active ? ' aria-current="page"' : ""}>${ICONS[n.icon]}<span>${esc(n.label)}</span>${badge}</button>` +
       (n.id === "projects" ? projectSubNav() : "");
   }).join("") + `<div class="nav-foot">${esc(foot)}</div>`;
@@ -1725,12 +2001,12 @@ function projectSubNav(){
 const VIEWS = {
   today: viewToday, approvals: viewApprovals, projects: viewProjects, project: viewProject,
   deadlines: viewDeadlines, correspondence: viewCorrespondence,
-  ask: viewAsk, activity: viewActivity, connections: viewConnections
+  ask: viewAsk, activity: viewActivity, connections: viewConnections, items: viewItems
 };
 function render(){ renderNav(); renderScopeChips(); renderMain(); }
 function renderMain(){
   const fn = VIEWS[state.view] || viewToday;
-  $("#main").innerHTML = fn() + `<p class="foot">Project Portal shell v0.6. Sample data for preview only.</p>`;
+  $("#main").innerHTML = fn() + `<p class="foot">Project Portal shell v0.7. Sample data for preview only, shaped like the Procore records it reads in production.</p>`;
   if (state.view === "ask") afterAskRender();
   if (state.view === "project") afterProjectRender();
 }
@@ -1790,11 +2066,11 @@ function viewToday(){
       <div>
         <div class="hero-count">${pending.length}</div>
         <p class="hero-line">${pending.length ? `${pending.length === 1 ? "draft is" : "Drafts Are"} Ready for Your Decision` : "Nothing is Waiting on You"}</p>
-        <p class="hero-next">${urgent}</p>
+        <p class="hero-next">${urgent} ${(s => s.total ? `In Procore, ${plural(s.total, "item")} ${s.total === 1 ? "is" : "are"} assigned to you${s.overdue ? `, ${s.overdue} overdue` : ""}.` : "")(itemsSummary(myItems(allOpenItems())))}</p>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn btn-gold" data-action="nav" data-view="approvals">Review approvals</button>
-        <button type="button" class="btn btn-ghost" data-action="nav" data-view="ask">Ask Claude</button>
+        <button type="button" class="btn btn-ghost" data-action="nav" data-view="items">My Open Items</button>
       </div>
     </section>`;
 
@@ -1877,7 +2153,7 @@ function viewToday(){
         <td><div class="bar-row"><div class="bar" aria-hidden="true"><span style="width:${p.pct}%"></span></div><span class="num">${p.pct}%</span></div></td>
         <td class="num"><span class="pill${short ? " warn" : ""}">${p.manpower[0]} of ${p.manpower[1]} planned</span></td>
         <td><span class="pill ${s.cls}">${esc(s.text)}</span></td>
-        <td class="muted small">${esc(p.lastLog)}</td>
+        <td>${(s => `${s.overdue ? `<span class="pill neg">${s.overdue} overdue</span> ` : ""}<span class="pill">${s.total} open</span>`)(itemsSummary(projectOpenItems(p)))}</td>
         <td>${esc(fillDates(p.flag))}</td>
       </tr>`;
   }).join("");
@@ -1902,12 +2178,16 @@ function viewToday(){
           ${runs}
         </section>
       </div>
+      <div class="grid-2">
+        ${todayItemsPanel()}
+        ${todayComingUpPanel()}
+      </div>
     </div>
 
     <h3 class="section-title">Project Pulse from Yesterday’s Daily Logs</h3>
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Project</th><th>Complete</th><th>Manpower today</th><th>Schedule</th><th>Last daily log</th><th>From the digest</th></tr></thead>
+        <thead><tr><th>Project</th><th>Complete</th><th>Manpower today</th><th>Schedule</th><th>Open items</th><th>From the digest</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;
@@ -2028,7 +2308,7 @@ function viewProjects(){
           <h3><button type="button" class="card-title-btn" data-action="open-project" data-key="${esc(p.key)}">${esc(p.name)}</button></h3>
           <span class="pill ${s.cls}">${esc(s.text)}</span>
         </div>
-        <p class="project-loc">${esc(p.location)}</p>
+        <p class="project-loc">Job ${esc(ext(p.key).jobNo || "")} · ${esc(p.location)} · ${esc(p.phase)}</p>
         <div class="bar-row"><div class="bar" style="flex:1" aria-hidden="true"><span style="width:${p.pct}%"></span></div><span class="num small strong">${p.pct}% complete</span></div>
         <div class="metrics">
           <div class="metric"><div class="metric-k">Cost at Complete</div><div class="metric-v">${fmtCompact(p.cac)}</div></div>
@@ -2038,6 +2318,8 @@ function viewProjects(){
           <div class="metric"><div class="metric-k">Overdue submittals</div><div class="metric-v ${p.overdueSubmittals ? "neg" : ""}">${p.overdueSubmittals}</div></div>
           <div class="metric"><div class="metric-k">Final CO</div><div class="metric-v">${fmtDate(addDays(p.finalCo))}</div></div>
         </div>
+        <div class="card-line">${(s => `<span>Open items</span>${s.overdue ? `<span class="pill neg">${s.overdue} overdue</span>` : ""}<span class="pill">${s.total} open</span>`)(itemsSummary(projectOpenItems(p)))}
+          ${(n => n ? `<span>Next milestone</span><span class="pill info">${esc(shortName(n.name))}, ${fmtDate(addDays(n.cur))}</span>` : "")((TURNOVERS[p.key] || []).filter(r => !r.full && r.cur >= 0).sort((a, b) => a.cur - b.cur)[0])}</div>
         <div class="card-actions">
           <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-key="${esc(p.key)}">View Project</button>
           ${procoreButton(p)}
@@ -2062,118 +2344,17 @@ function viewProjects(){
    Same page for project and corporate users; corporate stays
    view only (the drawer and Worker enforce that).
    ============================================================ */
-function openProject(key){
+function openProject(key, section, tab){
   if (!state.data || !state.data.projects.some(p => p.key === key)) return;
   if (galleryCache[key] && galleryCache[key].failed) delete galleryCache[key];
-  if (state.projectKey !== key) state.projectTab = "rfis";
+  if (state.projectKey !== key){ state.projectSection = "overview"; state.subTab = freshSubTabs(); }
+  if (section) state.projectSection = section;
+  if (section && tab) state.subTab[section] = tab;
   state.projectKey = key;
   go("project");
 }
 function afterProjectRender(){
-  if (state.projectKey) loadGallery(state.projectKey);
-}
-
-function viewProject(){
-  const d = state.data, corp = isCorp();
-  const p = d.projects.find(x => x.key === state.projectKey);
-  if (!p) return viewProjects();
-
-  const s = schedLabel(p.sched);
-  const delta = cacDeltaMetric(p);
-  const short = p.manpower[0] < p.manpower[1] * 0.95;
-  const team = p.team.length ? p.team.join(", ") : "Not assigned";
-
-  const items = d.queue.filter(q => q.project === p.key);
-  const open = items.filter(q => q.status === "pending" || q.status === "returned");
-  const done = items.filter(q => open.indexOf(q) === -1);
-  const pending = items.filter(q => q.status === "pending").length;
-  const approvalsBadge = pending ? (corp ? `${pending} with project team` : `${pending} waiting on you`) : "Caught up";
-
-  const deadlines = d.deadlines.filter(x => x.project === p.key).sort((a,b) => a.offset - b.offset);
-  const deadlineRows = deadlines.map(x => {
-    const l = dueLabel(x.offset);
-    return `
-      <tr>
-        <td class="num strong">${fmtDate(addDays(x.offset))}</td>
-        <td><span class="pill ${l.cls}">${esc(l.text)}</span></td>
-        <td><span class="tag">${esc(x.type)}</span></td>
-        <td>${esc(x.title)}</td>
-        <td class="muted small">${esc(x.source)}</td>
-      </tr>`;
-  }).join("");
-
-  return `
-    <button type="button" class="back-link" data-action="nav" data-view="projects"><span aria-hidden="true">←</span> ${corp ? "All Projects" : "My Projects"}</button>
-    <div class="page-head detail-head">
-      <div>
-        <h2>${esc(p.name)}</h2>
-        <p>${esc(p.location)}</p>
-      </div>
-      <div class="detail-actions">
-        ${procoreButton(p)}
-        ${dashboardLink()}
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <section class="panel" aria-labelledby="snapTitle">
-        <div class="panel-head">
-          <h3 id="snapTitle">Project Snapshot</h3>
-          <span class="pill ${s.cls}">${esc(s.text)}</span>
-        </div>
-        <div class="bar-row"><div class="bar" style="flex:1" aria-hidden="true"><span style="width:${p.pct}%"></span></div><span class="num small strong">${p.pct}% complete</span></div>
-        <div class="metrics">
-          <div class="metric"><div class="metric-k">Cost at Complete</div><div class="metric-v">${fmtCompact(p.cac)}</div></div>
-          <div class="metric"><div class="metric-k">CAC vs. last month</div><div class="metric-v ${delta.cls}">${delta.text}</div></div>
-          <div class="metric"><div class="metric-k">Change exposure</div><div class="metric-v">${fmtCompact(p.exposure)}</div></div>
-          <div class="metric"><div class="metric-k">Open RFIs</div><div class="metric-v">${p.openRfis}${p.agedRfis ? ` <span class="small muted">(${p.agedRfis} aged)</span>` : ""}</div></div>
-          <div class="metric"><div class="metric-k">Overdue submittals</div><div class="metric-v ${p.overdueSubmittals ? "neg" : ""}">${p.overdueSubmittals}</div></div>
-          <div class="metric"><div class="metric-k">Final CO</div><div class="metric-v">${fmtDate(addDays(p.finalCo))}</div></div>
-        </div>
-        <dl class="kv">
-          <dt>Manpower Yesterday</dt><dd><span class="pill${short ? " warn" : ""}">${p.manpower[0]} of ${p.manpower[1]} planned</span></dd>
-          <dt>Last Daily Log</dt><dd>${esc(p.lastLog)}</dd>
-          <dt>From the Digest</dt><dd>${keepCodesTogether(fillDates(p.flag))}</dd>
-          <dt>Project Team</dt><dd>${esc(team)}</dd>
-        </dl>
-      </section>
-      <section class="gallery" id="projGallery" aria-label="DroneDeploy site captures for ${esc(p.name)}">${galleryInner(p.key)}</section>
-    </div>
-
-    <div class="stack">
-      <section class="panel" aria-labelledby="projApprovalsTitle">
-        <div class="panel-head">
-          <h3 id="projApprovalsTitle">${corp ? "Drafts in Review" : "Approvals for This Project"}</h3>
-          <span class="badge">${esc(approvalsBadge)}</span>
-        </div>
-        ${items.length
-          ? queueTable(open.concat(done), { hideProject:true })
-          : `<div class="empty"><strong>No drafts for this project</strong>Drafts Claude prepares for ${esc(p.name)} will appear here.</div>`}
-        ${corp && items.length ? `<p class="panel-note" style="margin:.75rem 0 0">View only. The project team approves drafts: ${esc(team)}.</p>` : ""}
-      </section>
-
-      <section class="panel" aria-labelledby="procoreTitle">
-        <div class="panel-head">
-          <h3 id="procoreTitle">Procore Details</h3>
-          <span class="panel-note">Sample data; read from Procore in production</span>
-        </div>
-        <div id="procorePanel">${procorePanelHtml(p)}</div>
-      </section>
-
-      <section class="panel" aria-labelledby="projDeadlinesTitle">
-        <div class="panel-head">
-          <h3 id="projDeadlinesTitle">Deadlines</h3>
-          <button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-view="deadlines">All deadlines</button>
-        </div>
-        ${deadlines.length ? `
-        <div class="table-wrap">
-          <table class="data">
-            <thead><tr><th>Due</th><th>Timing</th><th>Type</th><th>Item</th><th>Source</th></tr></thead>
-            <tbody>${deadlineRows}</tbody>
-          </table>
-        </div>` : `<div class="empty"><strong>No tracked deadlines</strong>Notices, insurance, bond and closeout dates for ${esc(p.name)} will appear here.</div>`}
-      </section>
-    </div>`;
+  if (state.projectKey && state.projectSection === "overview") loadGallery(state.projectKey);
 }
 
 /* ------------------------------------------------------------
@@ -2361,43 +2542,12 @@ function dirMatch(projectKey, party){
   return projectDirectory(p).find(e => e.company === party || e.role === party) || null;
 }
 
-const PROCORE_TABS = [
-  ["rfis","RFIs"], ["submittals","Submittals"], ["correspondence","Correspondence"], ["changes","Change Events"],
-  ["commitments","Commitments"], ["directory","Directory"], ["dailylog","Daily Log"]
-];
-
-function procorePanelHtml(p){
-  const det = projectDetails(p);
-  const counts = {
-    rfis:det.rfis.length, submittals:det.submittals.length, changes:det.changes.length, commitments:det.commitments.length,
-    correspondence: state.data.correspondence.filter(c => c.project === p.key).length,
-    directory: projectDirectory(p).length
-  };
-  const tab = PROCORE_TABS.some(t => t[0] === state.projectTab) ? state.projectTab : "rfis";
-  const tabs = `<div class="filters" role="tablist" aria-label="Procore details">` + PROCORE_TABS.map(t => {
-    const on = t[0] === tab;
-    const n = counts[t[0]];
-    return `<button type="button" class="chip${on ? " active" : ""}" role="tab" id="ptab-${t[0]}" aria-selected="${on}" aria-controls="ptabPanel" data-action="proj-tab" data-tab="${t[0]}">${esc(t[1])}${n != null ? ` (${n})` : ""}</button>`;
-  }).join("") + `</div>`;
-
-  let body = "";
-  if (tab === "rfis") body = rfiTable(det.rfis);
-  else if (tab === "submittals") body = submittalTable(det.submittals);
-  else if (tab === "correspondence") body = projectCorrespondenceHtml(p);
-  else if (tab === "changes") body = changeTable(det.changes);
-  else if (tab === "commitments") body = commitmentTable(det.commitments);
-  else if (tab === "directory") body = directoryHtml(p);
-  else body = dailyLogHtml(det.dailyLog);
-
-  return tabs + `<div id="ptabPanel" role="tabpanel" aria-labelledby="ptab-${tab}">${body}</div>`;
-}
-
 function rfiTable(list){
   if (!list.length) return `<div class="empty"><strong>No open RFIs</strong>Every RFI on this project has a response.</div>`;
   return `
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>RFI</th><th>Subject</th><th>Ball in court</th><th>Opened</th><th>Response due</th><th>Timing</th></tr></thead>
+        <thead><tr><th>RFI</th><th>Subject</th><th>Responsible</th><th>Opened</th><th>Response due</th><th>Timing</th></tr></thead>
         <tbody>${list.map(r => {
           const l = dueLabel(r.dueOffset);
           return `
@@ -2538,7 +2688,7 @@ function directoryHtml(p){
   const rows = DIR_GROUPS.map(g => {
     const members = dir.filter(e => e.group === g[0]);
     if (!members.length) return "";
-    return `<tr class="dir-group"><td colspan="6">${esc(g[1])} (${members.length})</td></tr>` + members.map(e => `
+    return `<tr class="dir-group"><td colspan="7">${esc(g[1])} (${members.length})</td></tr>` + members.map(e => `
       <tr>
         <td class="strong">${esc(e.company)}</td>
         <td>${esc(e.contact)}${e.title ? `<div class="muted small">${esc(e.title)}</div>` : ""}</td>
@@ -2546,13 +2696,14 @@ function directoryHtml(p){
         <td class="num">${esc(e.phone)}</td>
         <td class="small">${esc(e.email)}</td>
         <td>${e.verified ? `<span class="pill pos">Verified</span>` : `<span class="pill warn">Not verified</span>`}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</td>
+        <td>${(ins => ins ? `<span class="pill ${ins.compliance === "Compliant" ? "pos" : ins.compliance === "Expiring soon" ? "warn" : "neg"}">${esc(ins.compliance)}</span><div class="muted small">${esc(ins.soonest[0])} ${ins.soonest[1] < 0 ? "expired" : "exp."} ${fmtDate(addDays(ins.soonest[1]))}</div>` : '<span class="muted">—</span>')(e.group === "Subcontractor" ? insuranceFor(p, e.company) : null)}</td>
       </tr>`).join("");
   }).join("");
   return `
     <div class="tab-bar"><span class="panel-note">${esc(note)}</span></div>
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Company</th><th>Contact</th><th>Role</th><th>Phone</th><th>Email</th><th>Status</th></tr></thead>
+        <thead><tr><th>Company</th><th>Contact</th><th>Role</th><th>Phone</th><th>Email</th><th>Status</th><th>Insurance</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;
@@ -2919,7 +3070,7 @@ function corrTable(list, opts){
   return `
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Correspondence</th><th>Type</th>${showProject ? "<th>Project</th>" : ""}<th>With</th><th>Ball in court</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Correspondence</th><th>Type</th>${showProject ? "<th>Project</th>" : ""}<th>With</th><th>Responsible</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>${list.map(row).join("")}</tbody>
       </table>
     </div>`;
@@ -3098,7 +3249,7 @@ async function submitCorrDraft(){
 
 /* Re-render the page after a background update without losing what the user was typing in */
 function rerenderKeepFocus(){
-  if (!["correspondence","project","approvals","today","activity"].includes(state.view)) return;
+  if (!["correspondence","project","approvals","today","activity","items"].includes(state.view)) return;
   const a = document.activeElement;
   const id = a && a.id && $("#main").contains(a) ? a.id : null;
   const pos = id && typeof a.selectionStart === "number" ? [a.selectionStart, a.selectionEnd] : null;
@@ -3187,15 +3338,17 @@ function chatSuggestions(){
       "Which projects are behind schedule?",
       "What’s our total open change exposure?",
       "What deadlines are coming up across the portfolio?",
+      "Where are the quality and safety issues?",
       `How is ${worst.name} doing?`
     ];
   }
   const first = d.projects[0].name;
   return [
-    "What’s waiting on me today?",
-    "Which of my deadlines are in the next week?",
-    `Why is Cost at Complete moving on ${first}?`,
-    `Summarize ${first} for my PM meeting.`
+    "What’s assigned to me today?",
+    "Which submittals could hold up material?",
+    "What invoices and change orders need me?",
+    `What’s coming up in the lookahead on ${first}?`,
+    `Summarize ${first} for my OAC meeting.`
   ];
 }
 
@@ -3343,7 +3496,28 @@ function portalContext(){
       scheduleDaysBehind:p.sched, openRfis:p.openRfis, rfisOpenOver7Days:p.agedRfis,
       overdueSubmittals:p.overdueSubmittals, openChangeExposure:p.exposure,
       finalCO:fmtDate(addDays(p.finalCo)), manpowerLastNight:p.manpower[0], manpowerPlan:p.manpower[1],
-      digestFlag:fillDates(p.flag)
+      digestFlag:fillDates(p.flag),
+      procore:(R => ({
+        jobNumber:ext(p.key).jobNo,
+        contract:{ substantialCompletion:fmtDate(addDays(ext(p.key).ms.substantial)), finalCompletion:fmtDate(addDays(ext(p.key).ms.final)), scheduledCompletion:fmtDate(addDays(ext(p.key).ms.est)) },
+        milestones:(TURNOVERS[p.key] || []).map(r => ({ name:r.name, current:fmtDate(addDays(r.cur)), baseline:fmtDate(addDays(r.base)), daysLate:r.cur - r.base })),
+        lookahead:R.lookahead.map(a => ({ activity:a.activity, company:a.company, start:fmtDate(addDays(a.start)), finish:fmtDate(addDays(a.finish)), status:a.status })),
+        scheduleChangeRequests:R.changeRequests,
+        rfis:R.rfis.map(r => ({ number:r.no, subject:r.subject, ballInCourt:r.bic, due:fmtDate(addDays(r.dueOffset)), status:r.status })),
+        submittals:R.submittals.filter(s => s.open).map(s => ({ spec:s.spec, title:s.title, step:s.step, ballInCourt:s.bic, dropDeadDate:fmtDate(addDays(s.dropDead)), requiredOnSite:fmtDate(addDays(s.onSite)), risk:s.risk })),
+        meetings:R.meetings.map(m => ({ name:m.name, next:fmtDate(addDays(m.next)), minutes:m.minutes })),
+        meetingActionItems:R.actionItems.map(a => ({ item:a.text, meeting:a.meeting, assignedTo:a.assignee, due:fmtDate(addDays(a.due)) })),
+        inspections:R.inspections.map(x => ({ date:fmtDate(addDays(x.date)), inspection:x.template, where:x.where, deficientItems:x.def, status:x.status })),
+        observations:R.observations.map(o => ({ type:o.type, observation:o.desc, assignee:o.assignee, status:o.status, due:fmtDate(addDays(o.due)) })),
+        punchByBuilding:R.punchBuildings, incidents:R.incidents, daysSinceRecordable:R.daysSinceRecordable,
+        actionPlans:R.actionPlans.map(a => ({ plan:a.name, stepsVerified:`${a.done} of ${a.steps}` })),
+        tmTickets:R.tm.map(t => ({ ticket:t.no, company:t.company, work:t.desc, amount:t.amount, status:t.status })),
+        changeEvents:R.changes.map(c => ({ number:c.ce, title:c.title, amount:c.amount, stage:c.stage, ballInCourt:c.bic, due:c.due != null ? fmtDate(addDays(c.due)) : null })),
+        commitments:R.commitments.map(c => ({ number:c.no, vendor:c.vendor, value:c.value, billedPercent:c.billed, insurance:c.compliance, soonestExpiration:`${c.soonest[0]} ${fmtDate(addDays(c.soonest[1]))}` })),
+        subcontractorInvoices:{ subsDue:fmtDate(addDays(R.billing.subDue)), invoices:R.invoices.map(v => ({ vendor:v.vendor, payApp:v.payApp, amount:v.amount, status:v.status, conditionalWaiver:v.condWaiver, priorUnconditionalWaiver:v.priorWaiver, holds:v.holds })) },
+        primeContract:{ revised:R.prime.revised, billedToDate:R.prime.billed, nextOwnerPayApp:R.prime.nextPayApp.no, nextOwnerPayAppDue:fmtDate(addDays(R.prime.nextPayApp.due)) },
+        openItems:projectOpenItems(p).map(x => ({ tool:x.tool, ref:x.ref, title:x.title, ballInCourt:x.bic, yours:x.who === "mine", due:x.due != null ? fmtDate(addDays(x.due)) : null, nextStep:x.next }))
+      }))(pc(p))
     })),
     drafts: d.queue.map(q => ({
       title:fillDates(q.title), project:projectName(q.project), type:q.type, sop:q.sop,
@@ -3377,6 +3551,7 @@ function systemPrompt(){
     corp
       ? "This user has corporate, view-only access to every project. They cannot approve, return or reject drafts, so never suggest that they do; point them to the project team instead."
       : "This user approves drafts for their own projects. When relevant, point them to the item in their approval queue, or to the Correspondence page to start a letter or reply.",
+    "Each project's procore object is live Procore data. An open item is 'yours' when the signed-in user's team is responsible for the next step; the superintendent's items are field items.",
     "Be concise and specific: lead with the answer, use real numbers and dates from the data, format dates as M/D/YYYY and money like $1,234.",
     "Formatting: short paragraphs or lines starting with \"• \". Bold project names with **double asterisks**. No headings or tables.",
     `Today is ${fmtDate(TODAY)}. User: ${state.user.name}, ${state.user.role}.`,
@@ -3478,17 +3653,23 @@ function demoAnswer(text){
   if (outside) return `I can’t see **${outside}** from your account. My answers are limited to the projects you have access to: ${d.projects.map(p => p.name).join(", ")}.`;
 
   const named = d.projects.find(p => t.includes(p.name.toLowerCase()));
-  if (has(/correspond|letter|transmittal|cure notice|ball in court/)) return demoCorrespondence(named);
+  if (has(/correspond|letter|transmittal|cure notice/)) return demoCorrespondence(named);
+  if (has(/submittal|material|drop.?dead|lead time/)) return demoSubmittals(named);
+  if (has(/invoice|lien|waiver|pay app|change order|rfq|pco|cco|commitment|insurance/)) return demoMoney(named);
+  if (has(/punch|inspection|observation|safety|quality|incident/)) return demoQuality(named);
+  if (has(/meeting|action item|oac|agenda|minutes/) && !has(/summar/)) return demoMeetings(named);
+  if (has(/lookahead|milestone|turnover|substantial/)) return demoLookahead(named);
   if (has(/deadline|due|overdue|expir|notice/)) return demoDeadlines(named);
   if (named) return demoProject(named);
   if (has(/behind|schedule|late|slip|ahead/)) return demoSchedule();
-  if (has(/waiting|pending|approv|queue|draft|review|on me|my plate|to do|todo/)) return demoQueue();
+  if (has(/assigned to me|in my court|open items?|on my plate|waiting on me|to do|todo|need me|today/) && !has(/invoice|change order/)) return demoOpenItems(named);
+  if (has(/waiting|pending|approv|queue|draft|review|on me/) && !has(/invoice|submittal/)) return demoQueue();
   if (has(/exposure|change order|change event/)) return demoExposure();
   if (has(/cost|cac|budget|variance|forecast/)) return demoCost();
   if (has(/rfi|submittal/)) return demoRfis();
   if (has(/summar|overview|portfolio|status|how .*(look|doing|going)|update/)) return demoOverview();
   return [
-    "In this preview I can answer questions about schedules, Cost at Complete, change exposure, RFIs and submittals, deadlines, correspondence, the drafts in review, or any one of your projects by name.",
+    "In this preview I can answer questions about your open items, RFIs and submittals, the lookahead and milestones, meetings, punch, inspections and safety, invoices and change orders, deadlines, correspondence, the drafts in review, or any one of your projects by name.",
     "Connected to Claude in production, you can ask about this data in your own words."
   ].join("\n\n");
 }
@@ -3591,6 +3772,1035 @@ function demoOverview(){
     .join("\n");
 }
 
+
+/* ============================================================
+   PROCORE DATA HELPERS (v0.7)
+   ============================================================ */
+function ext(key){ return PROJECT_EXT[key] || { ms:{} }; }
+function daysText(n){ return plural(Math.abs(n), "day"); }
+function shortName(n){ return String(n).replace(/\s*Turnover$/i, "").replace(/^Building /, "Bldg "); }
+function pill(cls, text){ return `<span class="pill ${cls}">${esc(text)}</span>`; }
+function emptyBox(t, s){ return `<div class="empty"><strong>${esc(t)}</strong>${esc(s)}</div>`; }
+function tbl(head, rows, cls){
+  return `<div class="table-wrap"><table class="data${cls ? " " + cls : ""}"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+function dueCell(off){
+  if (off == null) return '<span class="muted">—</span>';
+  const l = dueLabel(off);
+  return `${fmtDate(addDays(off))}<div><span class="pill ${l.cls}">${esc(l.text)}</span></div>`;
+}
+function statTiles(list){
+  return `<div class="metrics sub-metrics">${list.map(([k, v, cls]) => `<div class="metric"><div class="metric-k">${esc(k)}</div><div class="metric-v ${cls || ""}">${v}</div></div>`).join("")}</div>`;
+}
+function pctOf(a, b){ return b ? Math.round(a / b * 100) : 0; }
+
+/* How far along a building is (0 to 1). Each building takes about 55% of the project's
+   total duration (amenities 40%) and finishes on its turnover date. */
+function buildingProgress(key, r){
+  if (r.cur <= 0) return 1;
+  const rows = TURNOVERS[key] || [];
+  const full = rows.find(x => x.full);
+  const remaining = full ? full.cur : Math.max.apply(null, rows.map(x => x.cur).concat([1]));
+  const pct = Math.min(97, (PROJECTS[key] || {}).pct || 50);
+  const D = remaining / (1 - pct / 100) * (/clubhouse|pool|amenit/i.test(r.name) ? 0.4 : 0.55);
+  return Math.max(0, Math.min(1, (D - r.cur) / D));
+}
+function phaseRows(key){
+  return (TURNOVERS[key] || []).filter(r => !r.full).map(r => {
+    const e = buildingProgress(key, r);
+    const pcts = PHASE_WINDOWS.map(([s, f]) => Math.round(Math.max(0, Math.min(1, (e - s) / (f - s))) * 20) * 5);
+    return { name:shortName(r.name), turnover:r.cur, late:r.cur > r.base, pcts, overall:Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) };
+  });
+}
+
+/* Current subcontractor billing period: the 26th through the 25th; subs bill by the 20th */
+function billingPeriod(){
+  const t = TODAY;
+  const start = t.getDate() >= 26 ? new Date(t.getFullYear(), t.getMonth(), 26) : new Date(t.getFullYear(), t.getMonth() - 1, 26);
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, 25);
+  const due = new Date(end.getFullYear(), end.getMonth(), 20);
+  const off = d => Math.round((d - TODAY) / 86400000);
+  return { start:off(start), end:off(end), subDue:off(due) };
+}
+function nextWeekday(dow){ return (dow - TODAY.getDay() + 7) % 7; }
+
+/* ------------------------------------------------------------
+   Every Procore record for a project, generated once and cached.
+   Counts tie to the project card (open RFIs, aged RFIs, overdue
+   submittals, change exposure, manpower).
+   ------------------------------------------------------------ */
+const pcCache = {};
+function pc(p){
+  if (pcCache[p.key]) return pcCache[p.key];
+  const rnd = seededRandom(p.key + ":procore");
+  const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const any = arr => arr[Math.floor(rnd() * arr.length)];
+  const det = projectDetails(p);
+  const dir = projectDirectory(p);
+  const office = (USERS.find(u => u.access === "project" && u.projects.includes(p.key)) || {}).name || "Project team";
+  const sup = (dir.find(e => e.role === "Superintendent") || {}).contact || "Superintendent";
+  const archFirm = (dir.find(e => e.role === "Architect of record") || {}).company || "Architect";
+  const ownerRep = (dir.find(e => e.role === "Owner’s representative") || {}).contact || "Owner’s representative";
+  const vendors = det.commitments.map(c => c.vendor);
+  const vendorFor = trade => (det.commitments.find(c => c.trade === trade) || {}).vendor || any(vendors);
+  const turns = (TURNOVERS[p.key] || []).filter(r => !r.full);
+  const phases = phaseRows(p.key);
+  const behind = p.sched > 0;
+  const R = { office, sup, ownerRep, archFirm };
+
+  /* --- RFIs: the open register from the project card, plus the response that just came back */
+  const sheets = shuffled(SHEET_POOL, rnd);
+  R.rfis = det.rfis.map((r, i) => Object.assign({}, r, {
+    sheet: sheets[i % sheets.length][0],
+    status: "Open",
+    cost: any(["None","None","TBD","Possible"]), time: any(["None","None","TBD"]),
+    manager: office
+  }));
+  const fresh = R.rfis.filter(r => r.days < 7).sort((a, b) => a.days - b.days)[0];
+  if (fresh){ fresh.status = "Response received"; fresh.bic = office; fresh.received = -1; }
+  R.rfiClosed = int(38, 96);
+  R.rfiAvgDays = int(5, 9);
+
+  /* --- Submittals with the submittal schedule (drop-dead date = required on-site minus lead time) */
+  const reviewerFor = spec => /^(23|22|26|21)/.test(spec) ? "MEP engineer" : /^(31|32)/.test(spec) ? "Civil engineer" : /^(03|05|06 1)/.test(spec) ? "Structural engineer" : /^(09 6|09 3|12)/.test(spec) ? "Interior designer" : "Architect";
+  det.submittals.forEach(sb => { if (!DETAIL_SEEDS[p.key] || !(DETAIL_SEEDS[p.key].submittals || []).some(x => x.spec === sb.spec)) sb.reviewer = reviewerFor(sb.spec); });
+  R.submittals = det.submittals.map(sb => {
+    const lead = int(21, 56);
+    const open = sb.status === "Overdue" || sb.status === "With reviewer";
+    const dropDead = sb.status === "Overdue" ? sb.dueOffset : open ? sb.dueOffset + int(-2, 9) : sb.dueOffset;
+    return Object.assign({}, sb, {
+      bic: open ? sb.reviewer : sb.status === "Revise and resubmit" ? vendorFor(any(["Plumbing","Electrical","Painting","Windows"])) : null,
+      step: sb.status === "Overdue" || sb.status === "With reviewer" ? "Design team review" : sb.status === "Revise and resubmit" ? "Resubmittal from the subcontractor" : "Closed",
+      lead, dropDead, onSite: dropDead + lead, open: open || sb.status === "Revise and resubmit"
+    });
+  });
+  const gcPick = any([["09 30 00","Tile and setting materials"],["22 40 00","Plumbing fixtures"],["26 51 00","Interior lighting fixtures"]]);
+  const gcReview = { spec:gcPick[0], title:gcPick[1],
+    rev:0, reviewer:"TGC review", status:"GC review", step:"TGC review before the design team", bic:office, dueOffset:int(1, 3), lead:int(28, 49), open:true };
+  gcReview.dropDead = gcReview.dueOffset + int(10, 20); gcReview.onSite = gcReview.dropDead + gcReview.lead;
+  R.submittals.push(gcReview);
+  for (let i = 0; i < 2; i++){
+    const pool = [["10 14 00","Unit signage","Desert Sign Co."],["12 35 30","Kitchen cabinets","Mountain Cabinet Works"],["32 31 13","Chain link fencing","Fenceline Supply"],["11 31 00","Appliances","Builder Appliance Supply"]];
+    const x = pool[(int(0, 3) + i) % pool.length];
+    if (R.submittals.some(s => s.spec === x[0])) continue;
+    const lead = int(35, 70), submitBy = int(-3, 12);
+    R.submittals.push({ spec:x[0], title:x[1], rev:0, reviewer:reviewerFor(x[0]), status:"Not yet submitted", step:"Submittal from the subcontractor",
+      bic:x[2], dueOffset:submitBy, submitBy, lead, dropDead:submitBy + int(14, 24), onSite:submitBy + int(14, 24) + lead, open:true });
+  }
+  R.submittals.forEach(s => {
+    s.risk = !s.open ? "" : s.dropDead < 0 ? "Past drop-dead" : s.dropDead <= 7 ? "At risk" : "On track";
+  });
+
+  /* --- Drawings and specifications */
+  const permit = -int(280, 430);
+  R.drawings = {
+    sets: [
+      { name:"Permit Set", date:permit, sheets:int(190, 260), status:"Superseded in part" },
+      { name:"Bulletin 01", date:permit + int(40, 90), sheets:int(12, 30), status:"Published" },
+      { name:"Bulletin 02", date:permit + int(120, 200), sheets:int(8, 22), status:"Published" },
+      { name:`ASI ${String(int(5, 12)).padStart(2, "0")}`, date:-int(2, 6), sheets:int(3, 7), status:"Uploaded, needs review" }
+    ],
+    disciplines: [["Architectural",int(70,95)],["Structural",int(18,30)],["Civil",int(12,22)],["Landscape",int(5,9)],["Mechanical",int(14,24)],["Plumbing",int(12,20)],["Electrical",int(16,26)],["Fire Protection",int(4,8)]],
+    recent: sheets.slice(0, 5).map((s, i) => ({ sheet:s[0], title:s[1], rev:int(3, 7), date:-int(2, 40) - i * 3 })).sort((a, b) => b.date - a.date),
+    pins: { rfis:R.rfis.length, observations:int(3, 11), punch:int(0, 40) },
+    specSections:int(150, 215)
+  };
+
+  /* --- Meetings */
+  R.meetings = [
+    { name:"OAC Meeting", cadence:"Weekly, Tuesday 10:00 AM", next:nextWeekday(2), minutes: p.key === "uptowncommons" ? "Draft minutes in your approval queue" : "Last minutes approved", open:int(4, 9) },
+    { name:"Subcontractor Coordination", cadence:"Weekly, Thursday 7:00 AM", next:nextWeekday(4), minutes:"Last minutes distributed", open:int(3, 8) },
+    { name:"Safety Toolbox Talk", cadence:"Weekly, Monday 6:45 AM", next:nextWeekday(1), minutes:"Sign-in sheet attached", open:0 },
+    { name:`Preinstallation: ${any(["Roofing","Windows","Cabinets","Elevator","Fire alarm"])}`, cadence:"One time", next:int(3, 12), minutes:"Agenda drafted", open:int(2, 4) }
+  ];
+  const forTgc = shuffled(MEETING_ITEMS_TGC, rnd), forSub = shuffled(MEETING_ITEMS_SUB, rnd), forDesign = shuffled(MEETING_ITEMS_DESIGN, rnd);
+  R.actionItems = [0,1,2,3,4,5].map(i => {
+    const kind = i % 3;
+    return { meeting: i < 3 ? "OAC Meeting" : "Subcontractor Coordination",
+      text: kind === 0 ? forTgc[i / 3] : kind === 1 ? forSub[(i - 1) / 3] : forDesign[(i - 2) / 3],
+      assignee: kind === 0 ? office : kind === 1 ? any(vendors) : archFirm,
+      mine: kind === 0, due:int(-4, 10), carried: i === 1 || i === 3 };
+  });
+
+  /* --- Schedule: lookahead and change requests */
+  R.lookahead = [];
+  phases.forEach(b => {
+    b.pcts.forEach((v, i) => {
+      if (v <= 0 || v >= 100 || R.lookahead.length >= 10) return;
+      const ph = BUILDING_PHASES[i];
+      const start = int(-6, 4);
+      R.lookahead.push({ activity:`${b.name}: ${any(PHASE_WORK[ph])}`, company:vendorFor(PHASE_TRADES[ph]), start, finish:start + int(5, 15),
+        pct:v, status: b.late ? "Behind" : v < 25 && start < -3 ? "At risk" : "On track" });
+    });
+  });
+  R.lookahead.sort((a, b) => a.start - b.start);
+  const lateB = turns.find(t => t.cur > t.base) || turns[0];
+  const lateRow = lateB ? phases.find(x => x.name === shortName(lateB.name)) : null;
+  const lateIdx = lateRow ? lateRow.pcts.findIndex(v => v > 0 && v < 100) : -1;
+  const latePhase = BUILDING_PHASES[lateIdx >= 0 ? lateIdx : 4];
+  R.changeRequests = behind && lateB ? [{ task:`${lateB.name.replace(/ Turnover$/, "")} ${latePhase.toLowerCase()}`, by:vendorFor(PHASE_TRADES[latePhase]),
+    days:int(4, 8), reason:"Crew shortage; recovery plan attached", submitted:-int(1, 3), status:"Pending review" }] : [];
+
+  /* --- Quality and Safety: inspections */
+  R.inspections = [];
+  turns.slice(0, 4).forEach((t, i) => {
+    const b = phases.find(x => x.name === shortName(t.name));
+    if (!b) return;
+    const idx = b.pcts.findIndex(v => v > 0 && v < 100);
+    const ph = BUILDING_PHASES[idx >= 0 ? idx : b.overall >= 100 ? 4 : 0];
+    const items = int(14, 42), def = (behind && i === 0) ? int(2, 4) : rnd() < .25 ? 1 : 0;
+    R.inspections.push({ template:INSPECTION_TEMPLATES[ph], type:"Quality", where:b.name, date:-int(1, 9), inspector: i % 2 ? office : sup, items, def,
+      status: def ? "Open" : "Closed" });
+    if (t.cur > 0) R.inspections.push({ template:INSPECTION_TEMPLATES[BUILDING_PHASES[Math.min(5, (idx >= 0 ? idx : 0) + 1)]], type:"Quality", where:b.name,
+      date:int(1, 12), inspector:sup, items:int(14, 42), def:0, status:"Scheduled" });
+  });
+  R.inspections.push({ template:"Weekly site safety walk", type:"Safety", where:"Whole site", date:-int(1, 5), inspector:sup, items:32, def:int(0, 2), status:"Closed" });
+  R.inspections.forEach(x => { if (x.type === "Safety" && x.def) x.status = "Open"; });
+  R.inspections.sort((a, b) => b.date - a.date);
+
+  /* --- Observations */
+  R.observations = shuffled(OBSERVATION_POOL, rnd).slice(0, 5).map((o, i) => ({
+    no:int(20, 140), type:o[0], desc:o[1], priority:o[2], where:any(turns.length ? turns.map(t => shortName(t.name)) : ["Site"]),
+    assignee:any(vendors), due:int(-4, 8),
+    status: i === 4 ? "Closed" : i === 3 ? "Ready for Review" : i === 2 ? "Not Accepted" : "Initiated"
+  }));
+
+  /* --- Punch list (Procore punch workflow) */
+  R.punchBuildings = turns.filter(t => t.cur <= 60).map(t => {
+    const total = int(60, 180);
+    const fr = t.cur <= 0 ? 0.88 + rnd() * 0.11 : t.cur <= 30 ? 0.35 + rnd() * 0.35 : rnd() * 0.25;
+    const closed = Math.round(total * fr), open = total - closed;
+    const rfr = Math.round(open * (0.15 + rnd() * 0.2)), na = Math.round(open * rnd() * 0.08), rtc = Math.round(open * rnd() * 0.1);
+    return { name:shortName(t.name), turnover:t.cur, total, closed, workRequired:open - rfr - na - rtc, readyForReview:rfr, notAccepted:na, readyToClose:rtc };
+  });
+  R.punchItems = [];
+  R.punchBuildings.filter(b => b.total > b.closed).forEach(b => {
+    shuffled(PUNCH_POOL, rnd).slice(0, 3).forEach((t, i) => {
+      const n = (b.name.match(/\d+|[A-Z]$/) || ["1"])[0];
+      R.punchItems.push({ no:int(100, 640), loc: /bldg/i.test(b.name) ? `${b.name}, Unit ${n}${int(1, 3)}0${int(1, 9)}` : b.name, desc:t,
+        assignee:any(vendors), manager:sup, approver:office, due:int(-3, 12),
+        status: i === 0 ? "Ready for Review" : i === 1 ? "Work Required" : b.notAccepted ? "Work Not Accepted" : "Work Required" });
+    });
+  });
+  R.punchItems.sort((a, b) => a.due - b.due);
+
+  /* --- Incidents */
+  R.daysSinceRecordable = int(140, 620);
+  R.incidents = [];
+  if (behind || rnd() < .5) R.incidents.push({ no:int(3, 14), date:-int(2, 12), title:any(["Dropped fastener pack from level 3","Unsecured plywood sheet lifted by wind","Forklift backed into a staged pallet"]),
+    records:["Near Miss"], recordable:false, status:"Open" });
+  if (rnd() < .6) R.incidents.push({ no:int(1, 8), date:-int(15, 60), title:any(["Hand laceration while cutting sheathing","Twisted ankle on uneven grade"]),
+    records:["Injury/Illness (first aid only)"], recordable:false, status:"Closed" });
+  if (rnd() < .35) R.incidents.push({ no:int(1, 8), date:-int(10, 40), title:"Delivery truck damaged a door frame", records:["Property Damage"], recordable:false, status:"Closed" });
+
+  /* --- Action plans */
+  const live = new Set();
+  phases.forEach(b => b.pcts.forEach((v, i) => { if (v > 0 && v < 100) live.add(BUILDING_PHASES[i]); }));
+  if (!live.size) live.add("Finishes");
+  R.actionPlans = ACTION_PLANS.filter(a => a[2].some(x => live.has(x))).slice(0, 3).map(a => {
+    const done = int(1, a[1] - 1);
+    return { name:a[0], steps:a[1], done, next:`Step ${done + 1} verification`, verifier: rnd() < .5 ? sup : office, due:int(1, 9) };
+  });
+
+  /* --- Daily log (every Procore section) */
+  const log = det.dailyLog;
+  R.dailyLog = {
+    weather: log.weather, logged: log.logged,
+    manpower: log.crews.map(c => ({ company:vendorFor(c.trade), trade:c.trade, workers:c.onSite, plan:c.plan, hours:c.onSite * 8 })),
+    notes: log.notes,
+    deliveries: shuffled(DELIVERY_POOL, rnd).slice(0, 2).map(d => ({ what:d, from:any(vendors), time:`${int(7, 11)}:${any(["05","20","40"])} AM` })),
+    visitors: [{ who:ownerRep, why:"Weekly owner walk" }].concat(rnd() < .5 ? [{ who:"City building inspector", why:"Scheduled inspection" }] : []),
+    ahj: turns.length ? [{ what:`City ${any(["framing","insulation","rough plumbing","final electrical"])} inspection`, where:shortName(any(turns).name), result: behind && rnd() < .5 ? "Partial, re-inspect" : "Passed" }] : [],
+    delays: behind ? [{ type:"Manpower", text:`${log.crews[0].trade} crew ${log.crews[0].plan - log.crews[0].onSite} short of plan`, hours:8 }] : [],
+    violations: rnd() < .45 ? [{ text:"Worker without fall protection on the roof edge; stopped and corrected", company:any(vendors) }] : [],
+    equipment: [["Telehandler 10K", int(6, 9)], ["Scissor lifts (4)", int(20, 32)], [any(["Excavator","Skid steer","Boom lift 60 ft"]), int(4, 8)]],
+    dumpsters: int(1, 3),
+    week: Array.from({ length:7 }, (_, i) => ({ off:-7 + i, done: !(behind && i === 5) }))
+  };
+
+  /* --- T&M tickets */
+  R.tm = p.key === "fillmore" ? [
+    { no:"FT-2231", date:-7, company:"Front Range Earthworks", desc:"Over-excavation at the Building 4 pad, day 1", hours:22.5, amount:6975, status:"Signed" },
+    { no:"FT-2234", date:-6, company:"Front Range Earthworks", desc:"Import structural fill at the Building 4 pad", hours:0, amount:28910, status:"Signed" },
+    { no:"FT-2236", date:-5, company:"Front Range Earthworks", desc:"Haul-off of unsuitable material", hours:0, amount:2535, status:"Pending GC signature" }
+  ] : shuffled(TM_POOL, rnd).slice(0, int(2, 3)).map((t, i) => ({
+    no:`TM-${String(int(10, 88)).padStart(3, "0")}`, date:-int(1, 20), company:any(vendors), desc:t, hours:int(4, 32), amount:int(6, 48) * 100,
+    status: i === 0 ? "Pending GC signature" : i === 1 ? "Converted to change event" : "Signed"
+  }));
+
+  /* --- Change management pipeline (change events -> RFQs -> prime PCOs -> commitment COs) */
+  const stageOf = s => s === "Pricing requested" ? "RFQ out" : s === "Under review" ? "RFQ response received" : s === "Awaiting owner direction" ? "PCO with owner" : "Ready for commitment CO";
+  R.changes = det.changes.map(c => {
+    if (c.queueId) return Object.assign({}, c, { stage:"Draft in approval queue", bic:office, due:0, company:null });
+    const stage = stageOf(c.status);
+    const company = any(vendors);
+    return Object.assign({}, c, { stage, company,
+      bic: stage === "RFQ out" ? company : stage === "PCO with owner" ? "Owner’s representative" : office,
+      due: stage === "RFQ out" ? int(-3, 6) : stage === "PCO with owner" ? int(-2, 10) : int(0, 4),
+      pco: stage === "PCO with owner" ? `PCO #${int(12, 40)}` : null });
+  });
+  R.ccosThisMonth = int(1, 4);
+
+  /* --- Commitments with insurance compliance */
+  const seedIns = {
+    forumii:{ "Gulf Coast Roofing":["Umbrella", 6] }, fillmore:{ "Front Range Earthworks":["General liability", 12] }
+  }[p.key] || {};
+  R.commitments = det.commitments.map((c, i) => {
+    const pol = [["General liability", int(40, 330)], ["Auto", int(40, 330)], ["Umbrella", int(40, 330)], ["Workers’ comp", int(40, 330)]];
+    if (seedIns[c.vendor]) pol.find(x => x[0] === seedIns[c.vendor][0])[1] = seedIns[c.vendor][1];
+    if (i === 3 && !Object.keys(seedIns).length && rnd() < .5) pol[1][1] = -int(2, 9);
+    const soonest = pol.slice().sort((a, b) => a[1] - b[1])[0];
+    const comp = soonest[1] < 0 ? "Expired" : soonest[1] <= 14 ? "Expiring soon" : "Compliant";
+    return Object.assign({}, c, { status:"Approved", approvedCos:int(0, 6), pendingCos:int(0, 2), policies:pol, soonest, compliance:comp });
+  });
+
+  /* --- Subcontractor invoicing for the current billing period */
+  const bp = billingPeriod();
+  R.billing = bp;
+  const statuses = ["Approved","Under Review","Revise and Resubmit","Draft","Under Review"];
+  R.invoices = R.commitments.map((c, i) => {
+    let st = c.billed >= 100 ? "Not billing" : statuses[(i + int(0, 4)) % statuses.length];
+    const inv = { vendor:c.vendor, commitment:c.no, payApp:int(4, 14), amount: st === "Not billing" ? 0 : Math.round(c.value * (0.03 + rnd() * 0.06) / 10) * 10,
+      status:st, condWaiver: st === "Approved" || st === "Under Review" ? "Signed" : st === "Draft" ? "Not yet" : "Signed",
+      priorWaiver: "Signed", compliance:c.compliance, note:"" };
+    if (p.key === "knoxville" && c.vendor === "Summit Interior Systems"){
+      Object.assign(inv, { payApp:6, amount:142880, status:"Under Review", condWaiver:"Signed", priorWaiver:"Missing", note:"Pay app review draft in your approval queue" });
+    }
+    inv.retainage = Math.round(inv.amount * 0.10);
+    inv.holds = [inv.priorWaiver === "Missing" ? "Prior waiver missing" : "", inv.compliance !== "Compliant" ? `Insurance ${inv.compliance.toLowerCase()}` : ""].filter(Boolean);
+    return inv;
+  });
+
+  /* --- Prime contract and owner pay apps */
+  const revised = Math.round(p.cac * 1.045 / 1000) * 1000;
+  const approvedPccos = int(4, 14) * 25000;
+  R.prime = {
+    original: revised - approvedPccos, approvedPccos, revised,
+    pendingPcos: R.changes.filter(c => c.stage === "PCO with owner").reduce((a, c) => a + c.amount, 0),
+    billed: Math.round(revised * p.pct / 100 * 0.985), retainagePct:5,
+    lastPayApp:{ no:int(9, 22), amount:Math.round(revised * (0.03 + rnd() * 0.03)), status:"Approved, paid", paid:-int(5, 14) },
+    nextPayApp:{ due:bp.end - 2 },
+    substantial: ext(p.key).ms.substantial, final: ext(p.key).ms.final
+  };
+  R.prime.retainage = Math.round(R.prime.billed * 0.05);
+  R.prime.nextPayApp.no = R.prime.lastPayApp.no + 1;
+
+  /* --- Budget, Procore standard view, rolled up by division. Estimated cost at completion ties to Cost at Complete. */
+  const divs = [["01","General Requirements",8],["02","Earthwork",4.5],["03","Concrete",7.5],["04–05","Masonry and Metals",2.5],["06","Wood and Plastics",15.5],
+    ["07","Thermal and Moisture",5.4],["08","Openings",4.2],["09","Finishes",13],["10–14","Specialties and Equipment",6.3],["21–23","Fire, Plumbing and HVAC",16.3],
+    ["26","Electrical",7.3],["31–32","Site and Exterior Improvements",9.5]];
+  const W = divs.reduce((a, d) => a + d[2], 0);
+  let rows = divs.map(([code, name, w]) => {
+    const original = Math.round(p.cac * w / W * (0.965 + rnd() * 0.03));
+    const approvedCos = Math.round(original * rnd() * 0.02);
+    const revisedB = original + approvedCos;
+    const committed = code === "01" ? 0 : Math.round(revisedB * Math.min(1, 0.86 + rnd() * 0.16));
+    const pendingCost = Math.round(revisedB * rnd() * 0.012);
+    const eac = Math.max(committed, Math.round(revisedB * (0.985 + rnd() * 0.035))) + pendingCost;
+    return { code, name, original, approvedCos, revised:revisedB, committed, pendingCost, eac, jtd:0 };
+  });
+  const k = p.cac / rows.reduce((a, r) => a + r.eac, 0);
+  rows.forEach(r => { r.eac = Math.round(r.eac * k); r.jtd = Math.round(r.eac * Math.min(1, p.pct / 100 * (0.85 + rnd() * 0.25))); });
+  rows[0].eac += p.cac - rows.reduce((a, r) => a + r.eac, 0);
+  rows.forEach(r => { r.overUnder = r.revised - r.eac; });
+  R.budget = rows;
+
+  return (pcCache[p.key] = R);
+}
+
+/* ------------------------------------------------------------
+   OPEN ITEMS: everything with a ball in court, across tools.
+   mine = the project's TGC office team (PM / APM / PE)
+   superintendent = the field team. Correspondence is live state.
+   ------------------------------------------------------------ */
+function projectOpenItems(p){
+  const R = pc(p);
+  const items = [];
+  const add = (tool, ref, title, due, bic, who, next) => items.push({ project:p.key, tool, ref, title, due, bic, who, next });
+  R.rfis.forEach(r => {
+    const no = `RFI #${String(r.no).padStart(3, "0")}`;
+    if (r.status === "Response received") add("RFI", no, r.subject, 2, R.office, "mine", "Review the response and close it");
+    else add("RFI", no, r.subject, r.dueOffset, r.bic, "others", r.dueOffset < 0 ? "Overdue: follow up for a response" : "Waiting on a response");
+  });
+  R.submittals.filter(s => s.open).forEach(s => {
+    const mine = s.bic === R.office;
+    add("Submittal", `${s.spec} Rev ${s.rev}`, s.title, s.status === "Not yet submitted" ? s.submitBy : s.dueOffset, s.bic, mine ? "mine" : "others",
+      mine ? "Review it and forward to the design team" : s.status === "Not yet submitted" ? "Waiting on the subcontractor to submit" :
+      s.risk === "Past drop-dead" ? "Past the drop-dead date: push the reviewer" : "Waiting on the reviewer");
+  });
+  const pend = R.drawings.sets.find(s => /needs review/.test(s.status));
+  if (pend) add("Drawings", pend.name, `${pend.sheets} sheets uploaded`, 1, R.office, "mine", "Review, confirm and publish the revisions");
+  R.actionItems.filter(a => a.due <= 14).forEach(a => add("Meeting", a.meeting, a.text, a.due, a.assignee, a.mine ? "mine" : "others", a.carried ? "Carried over from the last meeting" : "Action item"));
+  R.changeRequests.forEach(c => add("Schedule", "Change request", `${c.task}: ${c.days} more days requested`, 2, R.office, "mine", "Review the schedule change request"));
+  R.inspections.filter(x => x.status === "Scheduled" && x.date <= 10).forEach(x => add("Inspection", x.where, x.template, x.date, R.sup, "field", "Conduct the inspection"));
+  R.inspections.filter(x => x.status === "Open").forEach(x => add("Inspection", x.where, `${x.template}: ${plural(x.def, "deficient item")}`, 3, R.sup, "field", "Close out the deficient items"));
+  R.observations.filter(o => o.status !== "Closed").forEach(o => add("Observation", `#${o.no}`, o.desc, o.due,
+    o.status === "Ready for Review" ? R.sup : o.assignee, o.status === "Ready for Review" ? "field" : "others",
+    o.status === "Ready for Review" ? "Review the fix" : o.status === "Not Accepted" ? "Fix was not accepted; rework needed" : "Waiting on the fix"));
+  R.punchItems.forEach(x => add("Punch", `#${x.no}`, `${x.desc}, ${x.loc}`, x.due, x.status === "Ready for Review" ? R.sup : x.assignee,
+    x.status === "Ready for Review" ? "field" : "others", x.status === "Ready for Review" ? "Review the work as Punch Item Manager" : x.status === "Work Not Accepted" ? "Rework required" : "Work required"));
+  R.incidents.filter(x => x.status === "Open").forEach(x => add("Incident", `#${x.no}`, x.title, 2, R.sup, "field", "Finish the investigation and close it"));
+  R.actionPlans.forEach(a => add("Action plan", a.next, a.name, a.due, a.verifier, a.verifier === R.office ? "mine" : "field", "Verify the next step"));
+  R.dailyLog.week.filter(d => !d.done).forEach(d => add("Daily log", fmtDate(addDays(d.off)), "Daily log not completed", 0, R.sup, "field", "Complete the daily log"));
+  R.tm.filter(t => t.status === "Pending GC signature").forEach(t => add("T&M ticket", t.no, `${t.desc}, ${t.company}`, 1, R.sup, "field", "Verify and sign"));
+  R.changes.forEach(c => {
+    if (c.stage === "Draft in approval queue") return;
+    const ref = c.ce || "Change event";
+    if (c.stage === "RFQ out") add("Change event", ref, `${c.title}: RFQ to ${c.company}`, c.due, c.company, "others", "Waiting on the RFQ response");
+    else if (c.stage === "RFQ response received") add("Change event", ref, `${c.title}: RFQ response from ${c.company}`, c.due, R.office, "mine", "Review the quote; build the PCO or CCO");
+    else if (c.stage === "PCO with owner") add("Change event", c.pco, c.title, c.due, "Owner’s representative", "others", "Waiting on the owner’s approval");
+    else add("Change event", ref, c.title, c.due, R.office, "mine", "Issue the commitment change order");
+  });
+  R.commitments.filter(c => c.compliance !== "Compliant").forEach(c => add("Commitment", c.no, `${c.vendor}: ${c.soonest[0].toLowerCase()} ${c.compliance === "Expired" ? "expired" : "expires"} ${fmtDate(addDays(c.soonest[1]))}`,
+    Math.max(c.soonest[1], 0), R.office, "mine", "Request the renewal certificate"));
+  R.invoices.forEach(v => {
+    if (v.status === "Under Review") add("Invoice", `${v.commitment} Pay App #${v.payApp}`, `${v.vendor}, ${fmtMoney(v.amount)}`, R.billing.subDue + 5, R.office, "mine", v.holds.length ? `Review; hold: ${v.holds.join(", ").toLowerCase()}` : "Review and approve");
+    if (v.status === "Revise and Resubmit") add("Invoice", `${v.commitment} Pay App #${v.payApp}`, v.vendor, R.billing.subDue, v.vendor, "others", "Waiting on the revised invoice");
+    if (v.status === "Draft") add("Invoice", `${v.commitment} Pay App #${v.payApp}`, v.vendor, R.billing.subDue, v.vendor, "others", "Waiting on the subcontractor to submit");
+  });
+  add("Owner pay app", `Pay App #${R.prime.nextPayApp.no}`, "Owner pay application", R.prime.nextPayApp.due, R.office, "mine", "Prepare once subcontractor invoices are approved");
+  (state.data ? state.data.correspondence : []).filter(c => c.project === p.key && corrNeedsTgc(c)).forEach(c =>
+    add("Correspondence", c.no || "Letter", c.subject, c.dueOffset, R.office, "mine", `Response owed to ${c.party}`));
+  items.forEach((x, i) => { x.id = `${p.key}-${i}`; });
+  return items;
+}
+function allOpenItems(){
+  if (!state.data) return [];
+  return state.data.projects.reduce((a, p) => a.concat(projectOpenItems(p)), []);
+}
+function myItems(list){ return list.filter(x => x.who === "mine"); }
+function itemsSummary(list){
+  return { total:list.length, overdue:list.filter(x => x.due != null && x.due < 0).length, week:list.filter(x => x.due != null && x.due >= 0 && x.due <= 7).length };
+}
+
+/* ============================================================
+   VIEW: MY OPEN ITEMS (All Open Items for corporate)
+   ============================================================ */
+function viewItems(){
+  const d = state.data, corp = isCorp(), f = state.filters;
+  const all = allOpenItems();
+  const scope = corp ? "all" : f.iScope;
+  const scoped = all.filter(x => scope === "all" ? true : scope === "mine" ? x.who === "mine" : x.who === "field");
+  const tools = Array.from(new Set(scoped.map(x => x.tool))).sort();
+  const list = scoped.filter(x => (f.iProject === "all" || x.project === f.iProject) && (f.iTool === "all" || x.tool === f.iTool))
+    .sort((a, b) => (a.due == null ? 999 : a.due) - (b.due == null ? 999 : b.due));
+  const s = itemsSummary(list);
+  const groups = [
+    ["Overdue", list.filter(x => x.due != null && x.due < 0)],
+    ["Due in the next 7 days", list.filter(x => x.due != null && x.due >= 0 && x.due <= 7)],
+    ["Later", list.filter(x => x.due == null || x.due > 7)]
+  ];
+  const scopeChips = corp ? "" : `
+    <span class="filters-label">Assigned to</span>
+    ${[["mine","Me"],["field","Superintendent"],["all","Everyone"]].map(c => `<button type="button" class="chip${scope === c[0] ? " active" : ""}" data-action="filter" data-key="iScope" data-value="${c[0]}">${esc(c[1])} (${all.filter(x => c[0] === "all" || x.who === c[0]).length})</button>`).join("")}`;
+  const projChips = d.projects.length > 1 ? `
+    <div class="filters">
+      <span class="filters-label">Project</span>
+      <button type="button" class="chip${f.iProject === "all" ? " active" : ""}" data-action="filter" data-key="iProject" data-value="all">All</button>
+      ${d.projects.map(p => `<button type="button" class="chip${f.iProject === p.key ? " active" : ""}" data-action="filter" data-key="iProject" data-value="${esc(p.key)}">${esc(p.name)}</button>`).join("")}
+    </div>` : "";
+  const row = x => `
+    <tr class="clickable" tabindex="0" data-action="open-item-home" data-key="${esc(x.project)}" data-tool="${esc(x.tool)}">
+      <td><span class="tag">${esc(x.tool)}</span></td>
+      <td><div class="strong">${esc(x.ref)}: ${keepCodesTogether(x.title)}</div><div class="muted small">${esc(x.next)}</div></td>
+      <td><span class="proj-tag">${esc(projectName(x.project))}</span></td>
+      <td>${esc(x.bic)}</td>
+      <td class="num">${dueCell(x.due)}</td>
+    </tr>`;
+  return `
+    <div class="page-head">
+      <h2>${corp ? "All Open Items" : "My Open Items"}</h2>
+      <p>${corp ? "Everything open in Procore across the portfolio. View only." : "Everything in Procore assigned to you or your field team, on all your projects, in one list"}</p>
+    </div>
+    <div class="wrap">
+      <div class="filters">${scopeChips}
+        <label class="filters-label" for="iTool" style="margin-left:${scopeChips ? ".75rem" : "0"}">Tool</label>
+        <select id="iTool" class="select">
+          <option value="all"${f.iTool === "all" ? " selected" : ""}>All tools</option>
+          ${tools.map(t => `<option value="${esc(t)}"${f.iTool === t ? " selected" : ""}>${esc(t)}</option>`).join("")}
+        </select>
+      </div>
+      ${projChips}
+      ${statTiles([["Open", s.total], ["Overdue", s.overdue, s.overdue ? "neg" : ""], ["Due in 7 days", s.week], ["Later", s.total - s.overdue - s.week]])}
+      ${list.length ? groups.filter(g => g[1].length).map(g => `
+        <h3 class="section-title" style="margin-top:1.25rem">${esc(g[0])} <span class="muted small">(${g[1].length})</span></h3>
+        ${tbl(["Tool","Item","Project","Responsible","Due"], g[1].map(row))}`).join("") :
+        emptyBox("Nothing open here", "Change the filters to see more.")}
+    </div>`;
+}
+
+/* ============================================================
+   PROJECT PAGE
+   ============================================================ */
+function projectHeroHtml(p){
+  const e = ext(p.key), s = schedLabel(p.sched), ms = e.ms || {};
+  const items = projectOpenItems(p), mine = myItems(items), sm = itemsSummary(isCorp() ? items : mine);
+  const cont = ms.substantial != null ? ms.substantial - ms.est : null;
+  return `
+    <section class="proj-hero" aria-label="${esc(p.name)} summary">
+      <div>
+        <h2>${esc(p.name)}</h2>
+        <div class="proj-meta"><span>Job ${esc(e.jobNo || "—")}</span><span>${esc(p.location)}</span><span>${esc(p.phase)}</span>${e.units ? `<span>${e.units} units</span>` : ""}</div>
+        <div class="hero-pills">
+          <span class="hero-pill ${s.cls}">${esc(s.text)}</span>
+          ${cont != null ? `<span class="hero-pill ${cont >= 0 ? "pos" : "neg"}">${cont >= 0 ? `${daysText(cont)} ahead of contract substantial completion` : `${daysText(cont)} past contract substantial completion`}</span>` : ""}
+          <span class="hero-pill ${sm.overdue ? "neg" : ""}">${isCorp() ? `${sm.total} open items` : `${sm.total} assigned to you`}${sm.overdue ? `, ${sm.overdue} overdue` : ""}</span>
+        </div>
+      </div>
+      <div class="proj-hero-right">
+        <div class="ring" style="--p:${p.pct}"><div><strong>${p.pct}%</strong><span>complete</span></div></div>
+        <div class="proj-hero-actions">
+          ${procoreButton(p)}
+          ${dashboardLink()}
+        </div>
+      </div>
+    </section>`;
+}
+
+function sectionCounts(p){
+  const R = pc(p);
+  return {
+    pm: R.rfis.filter(r => r.dueOffset < 0).length + R.submittals.filter(s => s.risk === "Past drop-dead").length,
+    schedule: R.changeRequests.length,
+    qs: R.inspections.filter(x => x.status === "Open").length + R.observations.filter(o => o.type === "Safety" && o.status !== "Closed").length + R.incidents.filter(x => x.status === "Open").length,
+    field: R.tm.filter(t => t.status === "Pending GC signature").length + R.dailyLog.week.filter(x => !x.done).length,
+    financials: R.invoices.filter(v => v.status === "Under Review").length + R.changes.filter(c => c.bic === R.office && c.stage !== "Draft in approval queue").length
+  };
+}
+
+function viewProject(){
+  const d = state.data, corp = isCorp();
+  const p = d.projects.find(x => x.key === state.projectKey);
+  if (!p) return viewProjects();
+  const sec = PROJECT_SECTIONS.some(s => s[0] === state.projectSection) ? state.projectSection : "overview";
+  const counts = sectionCounts(p);
+  const tabs = `<div class="sec-tabs" role="tablist" aria-label="Project sections">` + PROJECT_SECTIONS.map(s => {
+    const on = s[0] === sec, n = counts[s[0]];
+    return `<button type="button" class="sec-tab${on ? " active" : ""}" role="tab" aria-selected="${on}" id="sec-${s[0]}" data-action="proj-section" data-sec="${s[0]}">${esc(s[1])}${n ? `<span class="sec-count" aria-label="${n} need attention">${n}</span>` : ""}</button>`;
+  }).join("") + `</div>`;
+  return `
+    <button type="button" class="back-link" data-action="nav" data-view="projects"><span aria-hidden="true">←</span> ${corp ? "All Projects" : "My Projects"}</button>
+    ${projectHeroHtml(p)}
+    ${tabs}
+    <div id="secHost">${sectionHtml(p, sec)}</div>`;
+}
+
+function sectionHtml(p, sec){
+  if (sec === "overview") return projOverviewHtml(p);
+  if (sec === "schedule") return projScheduleHtml(p);
+  if (sec === "directory") return `
+    <section class="panel" aria-labelledby="dirTitle">
+      <div class="panel-head"><h3 id="dirTitle">Directory</h3><span class="panel-note">Project Directory with insurance from each company’s profile</span></div>
+      ${directoryHtml(p)}
+    </section>`;
+  const tabs = SECTION_TABS[sec];
+  const cur = tabs.some(t => t[0] === state.subTab[sec]) ? state.subTab[sec] : tabs[0][0];
+  const title = { pm:"Project Management", qs:"Quality and Safety", field:"Field", financials:"Financials" }[sec];
+  const note = { pm:"RFIs, Submittals, Drawings, Specifications, Meetings and Correspondence", qs:"Inspections, Observations, Punch List, Incidents and Action Plans",
+    field:"Daily Log and T&M Tickets", financials:"Change Events, Commitments, Invoicing, Prime Contract and Budget" }[sec];
+  return `
+    <section class="panel" aria-labelledby="secTitle">
+      <div class="panel-head"><h3 id="secTitle">${esc(title)}</h3><span class="panel-note">${esc(note)}</span></div>
+      <div id="subHost">${subPanelHtml(p, sec, cur)}</div>
+    </section>`;
+}
+
+function subPanelHtml(p, sec, cur){
+  const R = pc(p);
+  const counts = {
+    rfis:R.rfis.length, submittals:R.submittals.filter(s => s.open).length, meetings:R.actionItems.length,
+    correspondence:state.data.correspondence.filter(c => c.project === p.key).length,
+    inspections:R.inspections.length, observations:R.observations.filter(o => o.status !== "Closed").length,
+    punch:R.punchBuildings.reduce((a, b) => a + b.total - b.closed, 0), incidents:R.incidents.length, actionplans:R.actionPlans.length,
+    tm:R.tm.length, changes:R.changes.length, commitments:R.commitments.length, invoicing:R.invoices.filter(v => v.status !== "Not billing").length
+  };
+  const tabs = `<div class="filters" role="tablist" aria-label="${esc(sec)}">` + SECTION_TABS[sec].map(t => {
+    const on = t[0] === cur, n = counts[t[0]];
+    return `<button type="button" class="chip${on ? " active" : ""}" role="tab" id="sub-${t[0]}" aria-selected="${on}" data-action="proj-sub" data-group="${sec}" data-tab="${t[0]}">${esc(t[1])}${n != null ? ` (${n})` : ""}</button>`;
+  }).join("") + `</div>`;
+  const body = {
+    rfis:rfiRegisterHtml, submittals:submittalRegisterHtml, drawings:drawingsHtml, meetings:meetingsHtml, correspondence:projectCorrespondenceHtml,
+    inspections:inspectionsHtml, observations:observationsHtml, punch:punchHtml, incidents:incidentsHtml, actionplans:actionPlansHtml,
+    dailylog:dailyLogFullHtml, tm:tmHtml,
+    changes:changePipelineHtml, commitments:commitmentsFullHtml, invoicing:invoicingHtml, prime:primeHtml, budget:budgetHtml
+  }[cur](p);
+  return tabs + `<div role="tabpanel" aria-labelledby="sub-${cur}">${body}</div>`;
+}
+
+/* ---------- Overview ---------- */
+function timelineHtml(p){
+  const ms = ext(p.key).ms || {};
+  const turns = (TURNOVERS[p.key] || []).filter(r => !r.full);
+  const pts = [0, ms.est, ms.substantial].filter(v => v != null).concat(turns.map(r => r.cur));
+  const start = Math.min.apply(null, pts) - 25, end = Math.max.apply(null, pts) + 25, span = end - start;
+  const x = off => ((off - start) / span * 100).toFixed(2);
+  const cont = ms.substantial - ms.est;
+  const zone = ms.est != null && ms.substantial != null
+    ? `<div class="tl-zone ${cont >= 0 ? "pos" : "neg"}" style="left:${x(Math.min(ms.est, ms.substantial))}%;width:${(Math.abs(cont) / span * 100).toFixed(2)}%"></div>` : "";
+  const dots = turns.map((r, i) => {
+    const cls = r.cur <= 0 ? "done" : r.cur > r.base ? "late" : "";
+    const pos = +x(r.cur), edge = pos < 8 ? " l" : pos > 92 ? " r" : "";
+    return `<span class="tl-dot ${cls}" style="left:${pos}%" title="${esc(r.name)}: ${fmtDate(addDays(r.cur))}"></span>
+      <span class="tl-lab ${i % 2 ? "dn" : "up"}${edge}" style="left:${pos}%"><strong>${esc(shortName(r.name))}</strong><br>${fmtDate(addDays(r.cur))}</span>`;
+  }).join("");
+  const line = (v, cls, label) => v == null ? "" : `<span class="tl-line ${cls}" style="left:${x(v)}%" title="${esc(label)}: ${fmtDate(addDays(v))}"></span>`;
+  return `
+    <div class="tl" role="img" aria-label="Turnover timeline for ${esc(p.name)}">
+      <div class="tl-track"></div>
+      <div class="tl-done" style="width:${Math.max(0, +x(0))}%"></div>
+      ${zone}
+      ${line(ms.est, "est", "Scheduled final completion")}
+      ${line(ms.substantial, "prime", "Contract substantial completion")}
+      <span class="tl-line today" style="left:${x(0)}%"></span>
+      <span class="tl-today" style="left:${x(0)}%">Today</span>
+      ${dots}
+    </div>
+    <div class="tl-list">${turns.map(r => pill(r.cur <= 0 ? "pos" : r.cur > r.base ? "neg" : "", `${shortName(r.name)}: ${fmtDate(addDays(r.cur))}`)).join("")}</div>
+    <div class="tl-legend">
+      <span class="lg"><i class="sw today"></i>Today</span>
+      <span class="lg"><i class="sw est"></i>Scheduled completion ${fmtDate(addDays(ms.est))}</span>
+      <span class="lg"><i class="sw prime"></i>Contract substantial completion ${fmtDate(addDays(ms.substantial))} ${pill(cont >= 0 ? "pos" : "neg", cont >= 0 ? `${daysText(cont)} of float` : `${daysText(cont)} past`)}</span>
+      <span class="lg"><i class="sw dot late"></i>Behind its baseline date</span>
+    </div>`;
+}
+
+function comingUpEvents(projects, horizon){
+  const ev = [];
+  projects.forEach(p => {
+    const R = pc(p), ms = ext(p.key).ms || {};
+    (TURNOVERS[p.key] || []).filter(r => !r.full && r.cur >= 0 && r.cur <= horizon).forEach(r => ev.push({ off:r.cur, label:r.name, kind:"Milestone", project:p.key, late:r.cur > r.base }));
+    if (ms.substantial >= 0 && ms.substantial <= horizon) ev.push({ off:ms.substantial, label:"Contract substantial completion", kind:"Contract", project:p.key });
+    R.meetings.filter(m => m.next <= Math.min(horizon, 7) && /OAC|Preinstallation/.test(m.name)).forEach(m => ev.push({ off:m.next, label:m.name, kind:"Meeting", project:p.key }));
+    R.inspections.filter(x => x.status === "Scheduled" && x.date <= horizon).forEach(x => ev.push({ off:x.date, label:`${x.template}, ${x.where}`, kind:"Inspection", project:p.key }));
+    R.commitments.filter(c => c.soonest[1] >= 0 && c.soonest[1] <= Math.min(horizon, 30)).forEach(c => ev.push({ off:c.soonest[1], label:`${c.vendor} ${c.soonest[0].toLowerCase()} expires`, kind:"Insurance", project:p.key }));
+  });
+  if (projects.length) {
+    const bp = billingPeriod();
+    if (bp.subDue >= 0 && bp.subDue <= horizon) ev.push({ off:bp.subDue, label:"Subcontractor invoices due", kind:"Billing", project:projects.length === 1 ? projects[0].key : null });
+  }
+  return ev.sort((a, b) => a.off - b.off);
+}
+function eventRows(list, showProject){
+  return list.map(x => `
+    <div class="ev-row">
+      <span class="ev-date">${fmtDate(addDays(x.off))}</span>
+      <span>${esc(x.label)}${showProject && x.project ? ` <span class="proj-tag">${esc(projectName(x.project))}</span>` : ""}</span>
+      <span class="pill ${x.late ? "neg" : x.kind === "Contract" ? "warn" : x.kind === "Insurance" ? "warn" : x.kind === "Inspection" ? "info" : ""}">${esc(x.kind)}, ${x.off === 0 ? "today" : "in " + daysText(x.off)}</span>
+    </div>`).join("");
+}
+
+function openItemsByToolHtml(p){
+  const items = projectOpenItems(p);
+  const byTool = {};
+  items.forEach(x => { const t = byTool[x.tool] = byTool[x.tool] || { total:0, overdue:0, week:0, mine:0 }; t.total++; if (x.due != null && x.due < 0) t.overdue++; else if (x.due != null && x.due <= 7) t.week++; if (x.who === "mine") t.mine++; });
+  const rows = Object.keys(byTool).sort((a, b) => byTool[b].overdue - byTool[a].overdue || byTool[b].total - byTool[a].total).map(t => {
+    const v = byTool[t];
+    return `<tr class="clickable" tabindex="0" data-action="open-item-home" data-key="${esc(p.key)}" data-tool="${esc(t)}"><td class="strong">${esc(t)}</td><td class="num">${v.overdue ? pill("neg", String(v.overdue)) : '<span class="muted">0</span>'}</td><td class="num">${v.week}</td><td class="num">${v.total}</td>${isCorp() ? "" : `<td class="num">${v.mine || '<span class="muted">0</span>'}</td>`}</tr>`;
+  });
+  return tbl(["Tool","Overdue","Due in 7 days","Open"].concat(isCorp() ? [] : ["Yours"]), rows, "mini");
+}
+
+function projOverviewHtml(p){
+  const d = state.data, corp = isCorp();
+  const short = p.manpower[0] < p.manpower[1] * 0.95;
+  const delta = cacDeltaMetric(p);
+  const team = p.team.length ? p.team.join(", ") : "Not assigned";
+  const R = pc(p);
+  const next = (TURNOVERS[p.key] || []).filter(r => !r.full && r.cur >= 0).sort((a, b) => a.cur - b.cur)[0];
+  const upcoming = comingUpEvents([p], 30).slice(0, 7);
+  const items = d.queue.filter(q => q.project === p.key);
+  const open = items.filter(q => q.status === "pending" || q.status === "returned");
+  const done = items.filter(q => open.indexOf(q) === -1);
+  const pending = items.filter(q => q.status === "pending").length;
+  const deadlines = d.deadlines.filter(x => x.project === p.key).sort((a, b) => a.offset - b.offset);
+  return `
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="snapTitle">
+        <div class="panel-head"><h3 id="snapTitle">Project Snapshot</h3><span class="pill ${schedLabel(p.sched).cls}">${esc(schedLabel(p.sched).text)}</span></div>
+        <div class="metrics" style="margin-top:0">
+          <div class="metric"><div class="metric-k">Cost at Complete</div><div class="metric-v">${fmtCompact(p.cac)}</div></div>
+          <div class="metric"><div class="metric-k">CAC vs. last month</div><div class="metric-v ${delta.cls}">${delta.text}</div></div>
+          <div class="metric"><div class="metric-k">Change exposure</div><div class="metric-v">${fmtCompact(p.exposure)}</div></div>
+          <div class="metric"><div class="metric-k">Open RFIs</div><div class="metric-v">${p.openRfis}${p.agedRfis ? ` <span class="small muted">(${p.agedRfis} aged)</span>` : ""}</div></div>
+          <div class="metric"><div class="metric-k">Overdue submittals</div><div class="metric-v ${p.overdueSubmittals ? "neg" : ""}">${p.overdueSubmittals}</div></div>
+          <div class="metric"><div class="metric-k">Open punch items</div><div class="metric-v">${R.punchBuildings.reduce((a, b) => a + b.total - b.closed, 0)}</div></div>
+        </div>
+        <dl class="kv">
+          <dt>Manpower Yesterday</dt><dd><span class="pill${short ? " warn" : ""}">${p.manpower[0]} of ${p.manpower[1]} planned</span></dd>
+          <dt>Next Milestone</dt><dd>${next ? `${esc(next.name)}, ${fmtDate(addDays(next.cur))}` : "All buildings turned over"}</dd>
+          <dt>From the Digest</dt><dd>${keepCodesTogether(fillDates(p.flag))}</dd>
+          <dt>Days Since Recordable</dt><dd>${R.daysSinceRecordable}</dd>
+          <dt>Project Team</dt><dd>${esc(team)}</dd>
+        </dl>
+      </section>
+      <section class="gallery" id="projGallery" aria-label="DroneDeploy site captures for ${esc(p.name)}">${galleryInner(p.key)}</section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="tlTitle">
+        <div class="panel-head"><h3 id="tlTitle">Turnovers Against the Contract</h3><button type="button" class="btn btn-secondary btn-sm" data-action="proj-section" data-sec="schedule">Schedule</button></div>
+        ${timelineHtml(p)}
+      </section>
+
+      <div class="grid-2" style="margin-bottom:0">
+        <section class="panel" aria-labelledby="oiTitle">
+          <div class="panel-head"><h3 id="oiTitle">Open Items by Tool</h3><button type="button" class="btn btn-secondary btn-sm" data-action="items-for" data-key="${esc(p.key)}">${corp ? "All open items" : "My open items"}</button></div>
+          ${openItemsByToolHtml(p)}
+        </section>
+        <section class="panel" aria-labelledby="upTitle">
+          <div class="panel-head"><h3 id="upTitle">Coming Up</h3><span class="panel-note">Next 30 days</span></div>
+          ${upcoming.length ? eventRows(upcoming, false) : emptyBox("Nothing in the next 30 days", "Milestones further out are on the Schedule tab.")}
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="projApprovalsTitle">
+        <div class="panel-head">
+          <h3 id="projApprovalsTitle">${corp ? "Drafts in Review" : "Approvals for This Project"}</h3>
+          <span class="badge">${esc(pending ? (corp ? `${pending} with project team` : `${pending} waiting on you`) : "Caught up")}</span>
+        </div>
+        ${items.length ? queueTable(open.concat(done), { hideProject:true }) : emptyBox("No drafts for this project", `Drafts Claude prepares for ${p.name} will appear here.`)}
+        ${corp && items.length ? `<p class="panel-note" style="margin:.75rem 0 0">View only. The project team approves drafts: ${esc(team)}.</p>` : ""}
+      </section>
+
+      <section class="panel" aria-labelledby="projDeadlinesTitle">
+        <div class="panel-head"><h3 id="projDeadlinesTitle">Deadlines</h3><button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-view="deadlines">All deadlines</button></div>
+        ${deadlines.length ? tbl(["Due","Timing","Type","Item","Source"], deadlines.map(x => { const l = dueLabel(x.offset); return `<tr><td class="num strong">${fmtDate(addDays(x.offset))}</td><td>${pill(l.cls, l.text)}</td><td><span class="tag">${esc(x.type)}</span></td><td>${esc(x.title)}</td><td class="muted small">${esc(x.source)}</td></tr>`; }))
+          : emptyBox("No tracked deadlines", `Notices, insurance, bond and closeout dates for ${p.name} will appear here.`)}
+      </section>
+    </div>`;
+}
+
+/* ---------- Project Management ---------- */
+function rfiRegisterHtml(p){
+  const R = pc(p);
+  const aged = R.rfis.filter(r => r.days > 7).length, overdue = R.rfis.filter(r => r.dueOffset < 0).length;
+  return statTiles([["Open", R.rfis.length], ["Overdue", overdue, overdue ? "neg" : ""], ["Open more than 7 days", aged], ["Closed to date", R.rfiClosed], ["Average response", `${R.rfiAvgDays} days`]]) +
+    (R.rfis.length ? tbl(["RFI","Subject","Drawing","Responsible","Opened","Due","Impact"], R.rfis.map(r => `
+      <tr><td class="num strong">RFI #${String(r.no).padStart(3, "0")}</td>
+      <td>${esc(r.subject)}${r.status === "Response received" ? `<div>${pill("info", "Response received, review and close")}</div>` : ""}</td>
+      <td class="num">${esc(r.sheet)}</td><td>${esc(r.bic)}</td>
+      <td class="num">${fmtDate(addDays(-r.days))}</td><td class="num">${r.status === "Response received" ? '<span class="muted">Answered</span>' : dueCell(r.dueOffset)}</td>
+      <td class="small">Cost: ${esc(r.cost)}<br>Schedule: ${esc(r.time)}</td></tr>`)) : emptyBox("No open RFIs", "Every RFI on this project has a response."));
+}
+
+function submittalRegisterHtml(p){
+  const R = pc(p);
+  const open = R.submittals.filter(s => s.open), closed = R.submittals.filter(s => !s.open);
+  const past = open.filter(s => s.risk === "Past drop-dead").length, risk = open.filter(s => s.risk === "At risk").length;
+  const riskPill = s => s.risk === "Past drop-dead" ? pill("neg", "Past drop-dead") : s.risk === "At risk" ? pill("warn", "At risk") : pill("pos", "On track");
+  return statTiles([["Open", open.length], ["Past drop-dead date", past, past ? "neg" : ""], ["At risk (7 days)", risk, risk ? "warn" : ""], ["Returned recently", closed.length]]) +
+    `<p class="panel-note" style="margin:0 0 .8rem">Drop-dead date = required on-site date minus lead time: the last day an approval keeps material on schedule.</p>` +
+    tbl(["Spec section","Submittal","Workflow step","Responsible","Due","Drop-dead","On site","Risk"], open.sort((a, b) => a.dropDead - b.dropDead).map(s => `
+      <tr><td class="num strong">${esc(s.spec)}<div class="muted small">Rev ${s.rev}</div></td><td>${esc(s.title)}</td><td class="small">${esc(s.step)}</td><td>${esc(s.bic || "—")}</td>
+      <td class="num">${dueCell(s.status === "Not yet submitted" ? s.submitBy : s.dueOffset)}</td><td class="num strong">${fmtDate(addDays(s.dropDead))}</td>
+      <td class="num">${fmtDate(addDays(s.onSite))}<div class="muted small">${s.lead}-day lead</div></td><td>${riskPill(s)}</td></tr>`)) +
+    (closed.length ? `<h4 class="block-title" style="margin-top:1.2rem">Returned</h4>` + tbl(["Spec section","Submittal","Result","Returned"], closed.map(s => `
+      <tr><td class="num strong">${esc(s.spec)}</td><td>${esc(s.title)}</td><td>${pill(s.status === "Revise and resubmit" ? "warn" : "pos", s.status)}</td><td class="num">${fmtDate(addDays(s.dueOffset))}</td></tr>`)) : "");
+}
+
+function drawingsHtml(p){
+  const D = pc(p).drawings;
+  const total = D.disciplines.reduce((a, x) => a + x[1], 0);
+  return statTiles([["Current sheets", total], ["Sheets with RFI pins", D.pins.rfis], ["Observations pinned", D.pins.observations], ["Spec sections", D.specSections]]) + `
+    <div class="log-grid">
+      <div>
+        <h4 class="block-title">Drawing Sets</h4>
+        ${tbl(["Set","Date","Sheets","Status"], D.sets.slice().reverse().map(s => `<tr><td class="strong">${esc(s.name)}</td><td class="num">${fmtDate(addDays(s.date))}</td><td class="num">${s.sheets}</td><td>${pill(/needs review/.test(s.status) ? "warn" : s.status === "Published" ? "pos" : "", s.status)}</td></tr>`), "mini")}
+      </div>
+      <div>
+        <h4 class="block-title">Recently Revised Sheets</h4>
+        ${tbl(["Sheet","Title","Rev","Date"], D.recent.map(s => `<tr><td class="num strong">${esc(s.sheet)}</td><td>${esc(s.title)}</td><td class="num">${s.rev}</td><td class="num">${fmtDate(addDays(s.date))}</td></tr>`), "mini")}
+      </div>
+    </div>
+    <h4 class="block-title">Current Set by Discipline</h4>
+    <div class="disc-grid">${D.disciplines.map(x => `<div class="metric"><div class="metric-k">${esc(x[0])}</div><div class="metric-v">${x[1]}</div></div>`).join("")}</div>`;
+}
+
+function meetingsHtml(p){
+  const R = pc(p);
+  return tbl(["Meeting","Cadence","Next","Last minutes","Open items"], R.meetings.map(m => `
+      <tr><td class="strong">${esc(m.name)}</td><td class="small">${esc(m.cadence)}</td><td class="num">${fmtDate(addDays(m.next))}${m.next === 0 ? `<div>${pill("info", "Today")}</div>` : ""}</td>
+      <td class="small">${esc(m.minutes)}</td><td class="num">${m.open}</td></tr>`)) +
+    `<h4 class="block-title" style="margin-top:1.2rem">Open Action Items</h4>` +
+    tbl(["Action item","Meeting","Assigned to","Due"], R.actionItems.sort((a, b) => a.due - b.due).map(a => `
+      <tr><td>${esc(a.text)}${a.carried ? `<div class="muted small">Carried over from the last meeting</div>` : ""}</td><td class="small">${esc(a.meeting)}</td>
+      <td>${esc(a.assignee)}${a.mine ? ` ${pill("info", "You")}` : ""}</td><td class="num">${dueCell(a.due)}</td></tr>`));
+}
+
+/* ---------- Schedule ---------- */
+function projScheduleHtml(p){
+  const R = pc(p), ms = ext(p.key).ms || {};
+  const rows = TURNOVERS[p.key] || [];
+  const phases = phaseRows(p.key);
+  const varPill = v => v === 0 ? pill("", "On baseline") : v > 0 ? pill("neg", `${daysText(v)} late`) : pill("pos", `${daysText(v)} early`);
+  const phaseCell = v => `<td><div class="ph-v">${v}%</div><div class="ph-bar${v === 100 ? " full" : ""}"><span style="width:${v}%"></span></div></td>`;
+  const lookStatus = s => s === "Behind" ? pill("neg", s) : s === "At risk" ? pill("warn", s) : pill("pos", s);
+  return `
+    <section class="panel" aria-labelledby="tl2Title" style="margin-bottom:1.25rem">
+      <div class="panel-head"><h3 id="tl2Title">Turnovers Against the Contract</h3><span class="panel-note">Procore Schedule and Prime Contract</span></div>
+      ${timelineHtml(p)}
+    </section>
+    <div class="stack">
+      <section class="panel" aria-labelledby="msTitle">
+        <div class="panel-head"><h3 id="msTitle">Milestones</h3><span class="panel-note">Master schedule against its baseline</span></div>
+        ${tbl(["Milestone","Current","Baseline","Variance"], rows.map(r => `<tr${r.full ? ' class="strong-row"' : ""}><td class="strong">${esc(r.name)}</td><td class="num strong">${fmtDate(addDays(r.cur))}${r.cur <= 0 ? `<div>${pill("pos", "Done")}</div>` : ""}</td><td class="num">${fmtDate(addDays(r.base))}</td><td>${varPill(r.cur - r.base)}</td></tr>`)
+          .concat([`<tr><td class="strong">Contract substantial completion</td><td class="num strong">${fmtDate(addDays(ms.substantial))}</td><td class="num muted">Prime contract</td><td>${pill(ms.substantial - ms.est >= 0 ? "pos" : "neg", ms.substantial - ms.est >= 0 ? `${daysText(ms.substantial - ms.est)} of float` : `${daysText(ms.substantial - ms.est)} short`)}</td></tr>`,
+                   `<tr><td class="strong">Contract final completion</td><td class="num strong">${fmtDate(addDays(ms.final))}</td><td class="num muted">Prime contract</td><td></td></tr>`]))}
+      </section>
+      <section class="panel" aria-labelledby="laTitle">
+        <div class="panel-head"><h3 id="laTitle">3-Week Lookahead</h3><span class="panel-note">${fmtDate(addDays(0))} to ${fmtDate(addDays(21))}</span></div>
+        ${R.lookahead.length ? tbl(["Activity","Company","Start","Finish","Complete","Status"], R.lookahead.map(a => `<tr><td class="strong">${esc(a.activity)}</td><td>${esc(a.company)}</td><td class="num">${fmtDate(addDays(a.start))}</td><td class="num">${fmtDate(addDays(a.finish))}</td><td class="num">${a.pct}%</td><td>${lookStatus(a.status)}</td></tr>`))
+          : emptyBox("Nothing in the lookahead", "Activities appear once the master schedule has work in the next three weeks.")}
+        ${R.changeRequests.length ? `<h4 class="block-title" style="margin-top:1.2rem">Schedule Change Requests</h4>` + tbl(["Task","Requested by","Days","Reason","Submitted","Status"], R.changeRequests.map(c => `<tr><td class="strong">${esc(c.task)}</td><td>${esc(c.by)}</td><td class="num">+${c.days}</td><td>${esc(c.reason)}</td><td class="num">${fmtDate(addDays(c.submitted))}</td><td>${pill("warn", c.status)}</td></tr>`)) : ""}
+      </section>
+      <section class="panel" aria-labelledby="phaseTitle">
+        <div class="panel-head"><h3 id="phaseTitle">Progress by Building and Phase</h3><span class="panel-note">Schedule activities, weighted by duration</span></div>
+        ${phases.length ? tbl(["Building"].concat(BUILDING_PHASES, ["Overall","Turnover"]), phases.map(r => `<tr><td class="strong">${esc(r.name)}</td>${r.pcts.map(phaseCell).join("")}${phaseCell(r.overall)}<td class="num">${fmtDate(addDays(r.turnover))}</td></tr>`), "phase-grid")
+          : emptyBox("No schedule yet", "Building phases appear once the schedule is in Procore.")}
+      </section>
+    </div>`;
+}
+
+/* ---------- Quality and Safety ---------- */
+function inspectionsHtml(p){
+  const R = pc(p);
+  const open = R.inspections.filter(x => x.status === "Open").length, sched = R.inspections.filter(x => x.status === "Scheduled").length;
+  const def = R.inspections.reduce((a, x) => a + x.def, 0);
+  const st = s => s === "Closed" ? pill("pos", s) : s === "Open" ? pill("neg", "Open, deficient items") : pill("info", s);
+  return statTiles([["Scheduled", sched], ["Open with deficiencies", open, open ? "neg" : ""], ["Deficient items", def], ["Closed (last 2 weeks)", R.inspections.filter(x => x.status === "Closed").length]]) +
+    tbl(["Date","Inspection","Where","Type","Inspector","Items","Status"], R.inspections.map(x => `
+      <tr><td class="num strong">${fmtDate(addDays(x.date))}</td><td>${esc(x.template)}</td><td>${esc(x.where)}</td><td><span class="tag">${esc(x.type)}</span></td><td>${esc(x.inspector)}</td>
+      <td class="num">${x.status === "Scheduled" ? x.items : `${x.items - x.def} of ${x.items} conforming`}</td><td>${st(x.status)}</td></tr>`));
+}
+function observationsHtml(p){
+  const R = pc(p);
+  const st = s => s === "Closed" ? pill("pos", s) : s === "Ready for Review" ? pill("info", s) : s === "Not Accepted" ? pill("neg", s) : pill("warn", s);
+  return tbl(["#","Type","Observation","Where","Priority","Assignee","Due","Status"], R.observations.map(o => `
+      <tr><td class="num strong">${o.no}</td><td><span class="tag">${esc(o.type)}</span></td><td>${esc(o.desc)}</td><td>${esc(o.where)}</td>
+      <td>${pill(o.priority === "High" ? "neg" : o.priority === "Medium" ? "warn" : "", o.priority)}</td><td>${esc(o.assignee)}</td>
+      <td class="num">${o.status === "Closed" ? fmtDate(addDays(o.due)) : dueCell(o.due)}</td><td>${st(o.status)}</td></tr>`));
+}
+function punchHtml(p){
+  const R = pc(p);
+  if (!R.punchBuildings.length) return emptyBox("No punch lists yet", "Punch walks start about 60 days before each turnover.");
+  const seg = (b, k, cls) => b[k] ? `<span class="seg ${cls}" style="flex:${b[k]}" title="${esc(k)}: ${b[k]}"></span>` : "";
+  return `<div class="punch-legend"><span><i class="seg wr"></i>Work required</span><span><i class="seg rfr"></i>Ready for review</span><span><i class="seg na"></i>Not accepted</span><span><i class="seg rtc"></i>Ready to close</span><span><i class="seg cl"></i>Closed</span></div>` +
+    tbl(["Building","Turnover","Status","Open","Closed"], R.punchBuildings.map(b => `
+      <tr><td class="strong">${esc(b.name)}</td><td class="num">${fmtDate(addDays(b.turnover))}</td>
+      <td style="min-width:260px"><div class="stackbar">${seg(b, "workRequired", "wr")}${seg(b, "readyForReview", "rfr")}${seg(b, "notAccepted", "na")}${seg(b, "readyToClose", "rtc")}${seg(b, "closed", "cl")}</div></td>
+      <td class="num">${b.total - b.closed}</td><td class="num">${b.closed} of ${b.total}</td></tr>`)) +
+    (R.punchItems.length ? `<h4 class="block-title" style="margin-top:1.2rem">Items Needing Action</h4>` + tbl(["Item","Location","Description","Assignee","Punch Item Manager","Due","Status"], R.punchItems.slice(0, 9).map(x => `
+      <tr><td class="num strong">#${x.no}</td><td>${esc(x.loc)}</td><td>${esc(x.desc)}</td><td>${esc(x.assignee)}</td><td>${esc(x.manager)}</td>
+      <td class="num">${dueCell(x.due)}</td><td>${pill(x.status === "Ready for Review" ? "info" : x.status === "Work Not Accepted" ? "neg" : "warn", x.status)}</td></tr>`)) : "");
+}
+function incidentsHtml(p){
+  const R = pc(p);
+  return statTiles([["Days since last recordable", R.daysSinceRecordable, "pos"], ["Open incidents", R.incidents.filter(x => x.status === "Open").length], ["Logged (last 60 days)", R.incidents.length], ["Recordable (last 60 days)", R.incidents.filter(x => x.recordable).length]]) +
+    (R.incidents.length ? tbl(["#","Date","Incident","Records","Recordable","Status"], R.incidents.map(x => `
+      <tr><td class="num strong">${x.no}</td><td class="num">${fmtDate(addDays(x.date))}</td><td>${esc(x.title)}</td><td>${x.records.map(r => `<span class="tag">${esc(r)}</span>`).join(" ")}</td>
+      <td>${x.recordable ? pill("neg", "Yes") : pill("", "No")}</td><td>${pill(x.status === "Open" ? "warn" : "pos", x.status)}</td></tr>`)) : emptyBox("No incidents logged", "Injuries, near misses, property damage and environmental events appear here."));
+}
+function actionPlansHtml(p){
+  const R = pc(p);
+  return R.actionPlans.length ? tbl(["Plan","Progress","Next step","Verifier","Due"], R.actionPlans.map(a => `
+      <tr><td class="strong">${esc(a.name)}</td><td><div class="bar-row"><div class="bar" aria-hidden="true"><span style="width:${pctOf(a.done, a.steps)}%"></span></div><span class="num">${a.done} of ${a.steps} steps</span></div></td>
+      <td>${esc(a.next)}</td><td>${esc(a.verifier)}</td><td class="num">${dueCell(a.due)}</td></tr>`))
+    : emptyBox("No active action plans", "QA/QC plans for the scopes underway appear here.");
+}
+
+/* ---------- Field ---------- */
+function dailyLogFullHtml(p){
+  const L = pc(p).dailyLog;
+  const on = sum(L.manpower, "workers"), plan = sum(L.manpower, "plan");
+  const block = (title, html) => `<div class="log-block"><h4 class="block-title">${esc(title)}</h4>${html}</div>`;
+  const list = arr => arr.length ? `<ul class="log-notes">${arr.join("")}</ul>` : `<p class="muted small" style="margin:0">None logged</p>`;
+  return `
+    <div class="log-week" aria-label="Daily logs completed this week">${L.week.map(d => `<span class="day ${d.done ? "done" : "miss"}" title="${fmtDate(addDays(d.off))}: ${d.done ? "complete" : "not completed"}">${addDays(d.off).toLocaleDateString("en-US", { weekday:"short" })}</span>`).join("")}<span class="small muted">Daily logs, last 7 days</span></div>
+    <div class="log-grid">
+      <dl class="kv">
+        <dt>Logged</dt><dd>${esc(L.logged)}</dd>
+        <dt>Weather</dt><dd>${esc(L.weather)}</dd>
+        <dt>Manpower</dt><dd>${on} of ${plan} planned, ${sum(L.manpower, "hours")} hours</dd>
+        <dt>Dumpsters</dt><dd>${L.dumpsters} pulled</dd>
+      </dl>
+      ${block("Superintendent Notes", list(L.notes.map(n => `<li>${keepCodesTogether(n)}</li>`)))}
+    </div>
+    ${tbl(["Company","Trade","Workers","Planned","Hours","Variance"], L.manpower.map(m => { const v = m.workers - m.plan; return `<tr><td class="strong">${esc(m.company)}</td><td>${esc(m.trade)}</td><td class="num">${m.workers}</td><td class="num">${m.plan}</td><td class="num">${m.hours}</td><td>${v === 0 ? pill("", "On plan") : v > 0 ? pill("pos", "+" + v) : pill("warn", "−" + (-v))}</td></tr>`; }))}
+    <div class="log-cols">
+      ${block("Deliveries", list(L.deliveries.map(x => `<li>${esc(x.time)}: ${esc(x.what)} from ${esc(x.from)}</li>`)))}
+      ${block("Visitors", list(L.visitors.map(x => `<li>${esc(x.who)}: ${esc(x.why)}</li>`)))}
+      ${block("Inspections (city and agency)", list(L.ahj.map(x => `<li>${esc(x.what)}, ${esc(x.where)}: ${esc(x.result)}</li>`)))}
+      ${block("Delays", list(L.delays.map(x => `<li>${esc(x.type)}: ${esc(x.text)} (${x.hours} hours)</li>`)))}
+      ${block("Safety Violations", list(L.violations.map(x => `<li>${esc(x.company)}: ${esc(x.text)}</li>`)))}
+      ${block("Equipment", list(L.equipment.map(x => `<li>${esc(x[0])}: ${x[1]} hours</li>`)))}
+    </div>`;
+}
+function tmHtml(p){
+  const R = pc(p);
+  const st = s => s === "Pending GC signature" ? pill("warn", s) : s === "Converted to change event" ? pill("info", s) : pill("pos", s);
+  return `<p class="panel-note" style="margin:0 0 .8rem">Out-of-scope work captured in the field. Signed tickets become change events.</p>` +
+    tbl(["Ticket","Date","Company","Work","Labor hours","Amount","Status"], R.tm.map(t => `
+      <tr><td class="num strong">${esc(t.no)}</td><td class="num">${fmtDate(addDays(t.date))}</td><td>${esc(t.company)}</td><td>${esc(t.desc)}</td>
+      <td class="num">${t.hours || "—"}</td><td class="num">${fmtMoney(t.amount, true)}</td><td>${st(t.status)}</td></tr>`));
+}
+
+/* ---------- Financials ---------- */
+function changePipelineHtml(p){
+  const R = pc(p);
+  const stages = ["RFQ out","RFQ response received","PCO with owner","Ready for commitment CO"];
+  const stageTotals = stages.map(s => { const l = R.changes.filter(c => c.stage === s); return [s, l.length, l.reduce((a, c) => a + c.amount, 0)]; });
+  const draft = R.changes.filter(c => c.stage === "Draft in approval queue");
+  const stageCls = s => s === "RFQ response received" || s === "Ready for commitment CO" || s === "Draft in approval queue" ? "info" : "";
+  return `
+    <div class="pipeline-row">
+      ${draft.length ? `<div class="pipe"><div class="pipe-k">Draft in approval queue</div><div class="pipe-v">${draft.length}</div><div class="pipe-s">${fmtMoney(draft.reduce((a, c) => a + c.amount, 0))}</div></div>` : ""}
+      ${stageTotals.map(s => `<div class="pipe${stageCls(s[0]) ? " yours" : ""}"><div class="pipe-k">${esc(s[0])}</div><div class="pipe-v">${s[1]}</div><div class="pipe-s">${fmtMoney(s[2])}</div></div>`).join("")}
+      <div class="pipe done"><div class="pipe-k">CCOs executed this month</div><div class="pipe-v">${R.ccosThisMonth}</div><div class="pipe-s">Closed out</div></div>
+    </div>
+    ${tbl(["Change event","Description","Reason","Stage","Responsible","Due","Exposure"], R.changes.map(c => {
+      const attrs = c.queueId ? ` class="clickable" tabindex="0" data-action="open-item" data-id="${esc(c.queueId)}"` : "";
+      return `<tr${attrs}><td class="num strong">${esc(c.ce || "Draft")}${c.pco ? `<div class="muted small">${esc(c.pco)}</div>` : ""}</td><td>${esc(c.title)}</td><td class="muted">${esc(c.reason)}</td>
+        <td>${c.queueId ? ceStatusPill(c) : pill(stageCls(c.stage), c.stage)}</td><td>${esc(c.bic)}</td><td class="num">${c.queueId ? '<span class="muted">—</span>' : dueCell(c.due)}</td><td class="num">${fmtMoney(c.amount, true)}</td></tr>`;
+    }).concat([`<tr class="total-row"><td colspan="6">Open change exposure</td><td class="num">${fmtMoney(sum(R.changes, "amount"), true)}</td></tr>`]))}`;
+}
+function commitmentsFullHtml(p){
+  const R = pc(p);
+  const cp = c => c.compliance === "Compliant" ? pill("pos", "Compliant") : c.compliance === "Expiring soon" ? pill("warn", "Expiring soon") : pill("neg", c.compliance);
+  return tbl(["Commitment","Vendor","Status","Contract value","COs","Billed","Retainage held","Insurance"], R.commitments.map(c => `
+      <tr><td class="num strong">${esc(c.no)}</td><td>${esc(c.vendor)}<div class="muted small">${esc(c.trade)}</div></td><td>${pill("pos", c.status)}</td>
+      <td class="num">${fmtMoney(c.value)}</td><td class="small">${c.approvedCos} approved${c.pendingCos ? `, ${c.pendingCos} pending` : ""}</td>
+      <td><div class="bar-row"><div class="bar" aria-hidden="true"><span style="width:${c.billed}%"></span></div><span class="num">${c.billed}%</span></div></td>
+      <td class="num">${fmtMoney(c.retainage)}</td><td>${cp(c)}<div class="muted small">${esc(c.soonest[0])} ${c.soonest[1] < 0 ? "expired" : "exp."} ${fmtDate(addDays(c.soonest[1]))}</div></td></tr>`)
+    .concat([`<tr class="total-row"><td colspan="3">Total, largest commitments</td><td class="num">${fmtMoney(sum(R.commitments, "value"))}</td><td colspan="2"></td><td class="num">${fmtMoney(sum(R.commitments, "retainage"))}</td><td></td></tr>`]));
+}
+function invoicingHtml(p){
+  const R = pc(p), bp = R.billing;
+  const live = R.invoices.filter(v => v.status !== "Not billing");
+  const st = s => s === "Approved" ? pill("pos", s) : s === "Under Review" ? pill("info", s) : s === "Revise and Resubmit" ? pill("warn", s) : pill("", s);
+  const w = s => s === "Signed" ? pill("pos", s) : s === "Missing" ? pill("neg", s) : pill("", s);
+  const received = live.filter(v => v.status !== "Draft").length;
+  return `<p class="panel-note" style="margin:0 0 .8rem">Billing period ${fmtDate(addDays(bp.start))} to ${fmtDate(addDays(bp.end))}. Subcontractor invoices are due ${fmtDate(addDays(bp.subDue))}.</p>` +
+    statTiles([["Invoices received", `${received} of ${live.length}`], ["Requested this period", fmtMoney(live.filter(v => v.status !== "Draft").reduce((a, v) => a + v.amount, 0))],
+      [isCorp() ? "Under TGC review" : "Under your review", live.filter(v => v.status === "Under Review").length], ["Payment holds", live.filter(v => v.holds.length).length, live.some(v => v.holds.length) ? "neg" : ""]]) +
+    tbl(["Vendor","Pay app","This period","Retainage (10%)","Status","Conditional waiver","Prior unconditional","Holds"], R.invoices.map(v => `
+      <tr><td class="strong">${esc(v.vendor)}<div class="muted small">${esc(v.commitment)}</div></td><td class="num">${v.status === "Not billing" ? "—" : "#" + v.payApp}</td>
+      <td class="num">${v.amount ? fmtMoney(v.amount, true) : "—"}</td><td class="num">${v.amount ? fmtMoney(v.retainage, true) : "—"}</td>
+      <td>${st(v.status)}${v.note ? `<div class="muted small">${esc(isCorp() ? v.note.replace("your approval queue", "the project team’s approval queue") : v.note)}</div>` : ""}</td><td>${v.status === "Not billing" ? "—" : w(v.condWaiver)}</td><td>${v.status === "Not billing" ? "—" : w(v.priorWaiver)}</td>
+      <td>${v.holds.length ? v.holds.map(h => pill("neg", h)).join(" ") : '<span class="muted">None</span>'}</td></tr>`));
+}
+function primeHtml(p){
+  const P = pc(p).prime;
+  return statTiles([["Original contract", fmtCompact(P.original)], ["Approved change orders", fmtCompact(P.approvedPccos)], ["Revised contract", fmtCompact(P.revised)], ["Pending PCOs with owner", fmtMoney(P.pendingPcos)]]) +
+    statTiles([["Billed to date", `${fmtCompact(P.billed)} (${pctOf(P.billed, P.revised)}%)`], [`Retainage held (${P.retainagePct}%)`, fmtMoney(P.retainage)], ["Balance to finish", fmtCompact(P.revised - P.billed)], ["Contract substantial completion", fmtDate(addDays(P.substantial))]]) +
+    tbl(["Owner invoice","Amount","Status","Date"], [
+      `<tr><td class="strong">Pay App #${P.nextPayApp.no}</td><td class="num muted">In preparation</td><td>${pill("warn", "Due to the owner")}</td><td class="num">${dueCell(P.nextPayApp.due)}</td></tr>`,
+      `<tr><td class="strong">Pay App #${P.lastPayApp.no}</td><td class="num">${fmtMoney(P.lastPayApp.amount)}</td><td>${pill("pos", P.lastPayApp.status)}</td><td class="num">Paid ${fmtDate(addDays(P.lastPayApp.paid))}</td></tr>`
+    ], "mini");
+}
+function budgetHtml(p){
+  const B = pc(p).budget;
+  const cols = [["original","Original budget"],["approvedCos","Approved COs"],["revised","Revised budget"],["committed","Committed costs"],["jtd","Job to date costs"],["pendingCost","Pending cost changes"],["eac","Est. cost at completion"],["overUnder","Projected over/under"]];
+  return `<p class="panel-note" style="margin:0 0 .8rem">Procore Standard Budget View, rolled up by division. Read only here; open Procore to drill into cost codes.</p>` +
+    tbl(["Division"].concat(cols.map(c => c[1])), B.map(r => `<tr><td><span class="strong">${esc(r.code)}</span><div class="muted small">${esc(r.name)}</div></td>${cols.map(c => {
+      const v = r[c[0]];
+      if (c[0] === "overUnder") return `<td class="num ${v < 0 ? "neg-text" : v > 0 ? "pos-text" : ""}">${fmtMoney(v)}</td>`;
+      return `<td class="num${v ? "" : " muted"}">${v ? fmtMoney(v) : "—"}</td>`;
+    }).join("")}</tr>`).concat([`<tr class="total-row"><td>Total</td>${cols.map(c => `<td class="num">${fmtMoney(sum(B, c[0]))}</td>`).join("")}</tr>`]), "budget");
+}
+
+/* Directory with insurance (extends the original table) */
+function insuranceFor(p, company){
+  const c = pc(p).commitments.find(x => x.vendor === company);
+  return c ? { compliance:c.compliance, soonest:c.soonest } : null;
+}
+
+/* ============================================================
+   TODAY PANELS
+   ============================================================ */
+function todayItemsPanel(){
+  const corp = isCorp();
+  const all = allOpenItems();
+  if (corp){
+    const rows = state.data.projects.map(p => { const s = itemsSummary(all.filter(x => x.project === p.key)); return `
+      <button type="button" class="rep-row" data-action="items-for" data-key="${esc(p.key)}"><span class="strong">${esc(p.name)}</span><span class="rep-pills">${s.overdue ? pill("neg", `${s.overdue} overdue`) : ""}${pill("", `${s.total} open`)}</span></button>`; }).join("");
+    return `<section class="panel" aria-labelledby="oiTodayTitle"><div class="panel-head"><h3 id="oiTodayTitle">Open Items Across the Portfolio</h3><span class="badge">${itemsSummary(all).overdue} overdue</span></div><div class="rep-list">${rows}</div></section>`;
+  }
+  const mine = myItems(all).sort((a, b) => (a.due == null ? 999 : a.due) - (b.due == null ? 999 : b.due)).slice(0, 6);
+  return `
+    <section class="panel" aria-labelledby="oiTodayTitle">
+      <div class="panel-head"><h3 id="oiTodayTitle">Assigned to You</h3><button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-view="items">All ${myItems(all).length}</button></div>
+      <ul class="todo-list">${mine.map(x => `
+        <li><button type="button" class="todo no-rank" data-action="open-item-home" data-key="${esc(x.project)}" data-tool="${esc(x.tool)}">
+          <span class="todo-text"><span class="tag">${esc(x.tool)}</span> ${keepCodesTogether(x.ref + ": " + x.title)}<span class="muted small" style="display:block">${esc(x.next)}</span></span>
+          <span class="todo-side"><span class="todo-proj">${esc(projectName(x.project))}</span>${x.due != null ? pill(dueLabel(x.due).cls, dueLabel(x.due).text) : ""}</span>
+        </button></li>`).join("")}</ul>
+    </section>`;
+}
+function todayComingUpPanel(){
+  const list = comingUpEvents(state.data.projects, 14).slice(0, 8);
+  return `
+    <section class="panel" aria-labelledby="cuTitle">
+      <div class="panel-head"><h3 id="cuTitle">Coming Up</h3><span class="panel-note">Next 14 days</span></div>
+      ${list.length ? eventRows(list, true) : emptyBox("Nothing in the next 14 days", "Meetings, inspections and milestones further out are on each project page.")}
+    </section>`;
+}
+
+/* ============================================================
+   ASK CLAUDE: answers for the demo responder
+   ============================================================ */
+function demoOpenItems(named){
+  const list = (named ? projectOpenItems(named) : allOpenItems());
+  const mine = isCorp() ? list : myItems(list);
+  const s = itemsSummary(mine);
+  const top = mine.slice().sort((a, b) => (a.due == null ? 999 : a.due) - (b.due == null ? 999 : b.due)).slice(0, 7);
+  const drafts = state.data.queue.filter(q => q.status === "pending" && (!named || q.project === named.key)).length;
+  return [`${isCorp() ? "There are" : "You have"} ${plural(s.total, "open item")} in Procore${named ? ` on **${named.name}**` : ""}, ${s.overdue} overdue and ${s.week} due in the next 7 days.${!isCorp() && drafts ? ` Plus ${plural(drafts, "draft")} from Claude in your approval queue.` : ""}`]
+    .concat(top.map(x => `• **${projectName(x.project)}** ${x.tool} ${x.ref}: ${x.title}. ${x.next}${x.due != null ? ` (${dueLabel(x.due).text.toLowerCase()})` : ""}`)).join("\n");
+}
+function demoSubmittals(named){
+  const ps = named ? [named] : state.data.projects;
+  const lines = [];
+  ps.forEach(p => pc(p).submittals.filter(s => s.open && s.risk !== "On track").forEach(s => lines.push(`• **${p.name}** ${s.spec} ${s.title}: ${s.risk.toLowerCase()}, drop-dead ${fmtDate(addDays(s.dropDead))}, waiting on ${s.bic}`)));
+  return lines.length ? [`${plural(lines.length, "submittal")} could hold up material:`].concat(lines).join("\n") : "Every open submittal is on track for its required on-site date.";
+}
+function demoQuality(named){
+  const ps = named ? [named] : state.data.projects;
+  return ps.map(p => {
+    const R = pc(p);
+    const punch = R.punchBuildings.reduce((a, b) => a + b.total - b.closed, 0);
+    const insp = R.inspections.filter(x => x.status === "Open");
+    const safety = R.observations.filter(o => o.type === "Safety" && o.status !== "Closed").length;
+    return `• **${p.name}**: ${punch} open punch items, ${insp.length ? `${plural(insp.length, "inspection")} with deficient items (${insp.map(x => `${x.template}, ${x.where}`).join("; ")})` : "no open inspections"}, ${plural(safety, "open safety observation")}, ${R.daysSinceRecordable} days since the last recordable.`;
+  }).join("\n");
+}
+function demoMoney(named){
+  const ps = named ? [named] : state.data.projects;
+  const bp = billingPeriod();
+  return [`Subcontractor invoices for this period are due ${fmtDate(addDays(bp.subDue))}.`].concat(ps.map(p => {
+    const R = pc(p);
+    const review = R.invoices.filter(v => v.status === "Under Review"), holds = R.invoices.filter(v => v.holds.length);
+    const rfq = R.changes.filter(c => c.stage === "RFQ response received"), cco = R.changes.filter(c => c.stage === "Ready for commitment CO");
+    return `• **${p.name}**: ${plural(review.length, "invoice")} to review${holds.length ? `, holds on ${holds.map(v => `${v.vendor} (${v.holds.join(", ").toLowerCase()})`).join("; ")}` : ""}. ${plural(rfq.length, "RFQ response")} to review and ${plural(cco.length, "commitment change order")} to issue. Owner Pay App #${R.prime.nextPayApp.no} due ${fmtDate(addDays(R.prime.nextPayApp.due))}.`;
+  })).join("\n");
+}
+function demoMeetings(named){
+  const ps = named ? [named] : state.data.projects;
+  return ps.map(p => {
+    const R = pc(p);
+    const nextM = R.meetings.slice().sort((a, b) => a.next - b.next)[0];
+    const mine = R.actionItems.filter(a => a.mine);
+    return `• **${p.name}**: next is ${nextM.name} on ${fmtDate(addDays(nextM.next))}. ${plural(R.actionItems.length, "open action item")}${mine.length ? `, yours: ${mine.map(a => `${a.text} (due ${fmtDate(addDays(a.due))})`).join("; ")}` : ""}.`;
+  }).join("\n");
+}
+function demoLookahead(named){
+  const ps = named ? [named] : state.data.projects;
+  return ps.map(p => {
+    const R = pc(p), next = (TURNOVERS[p.key] || []).filter(r => !r.full && r.cur >= 0).sort((a, b) => a.cur - b.cur)[0];
+    const risky = R.lookahead.filter(a => a.status !== "On track");
+    return `• **${p.name}**: ${next ? `next milestone ${next.name}, ${fmtDate(addDays(next.cur))}${next.cur > next.base ? ` (${daysText(next.cur - next.base)} behind baseline)` : ""}` : "every building is turned over"}. ${risky.length ? `Lookahead risks: ${risky.map(a => `${a.activity} (${a.company}, ${a.status.toLowerCase()})`).join("; ")}.` : "The 3-week lookahead is on track."}`;
+  }).join("\n");
+}
+
 /* ============================================================
    VIEW: ACTIVITY (audit trail)
    ============================================================ */
@@ -3642,10 +4852,15 @@ function viewConnections(){
     { name:"Microsoft Entra ID", use:"Sign-In", status:["pos","Connected"], detail:`Signed in as ${u.email}. Access is removed automatically when an account is disabled.` },
     { name:"Microsoft 365", use:"SharePoint, Outlook, Teams", status:["pos","Connected"], detail:"Project folders, email threads and meeting transcripts." },
     corp
-      ? { name:"Procore", use:"RFIs, Submittals, Correspondence, Change Events, Commitments, Directory, Daily Logs, Pay", status:["pos","Connected, read only"], detail:"Corporate access can view every project but can’t approve or write to Procore." }
-            : CONFIG.procoreConnected
-        ? { name:"Procore", use:"RFIs, Submittals, Correspondence, Change Events, Commitments, Directory, Daily Logs, Pay", status:["pos","Connected"], detail:`Authorized as ${u.name}. Every action runs under your Procore permissions and appears in Procore’s history under your name.` }
-        : { name:"Procore", use:"RFIs, Submittals, Correspondence, Change Events, Commitments, Directory, Daily Logs, Pay", status:["neg","Disconnected"], detail:"Your Procore authorization has expired. Approved drafts can’t write back to Procore until you reconnect.", action:"Reconnect" },
+      ? { name:"Procore, your account", use:"Every Project Tool", status:["pos","Connected, read only"], detail:"Corporate access can view every project but can’t approve or write to Procore." }
+      : CONFIG.procoreConnected
+        ? { name:"Procore, your account", use:"Every Project Tool", status:["pos","Connected"], detail:`Authorized as ${u.name}. Every action runs under your Procore permissions and appears in Procore’s history under your name.` }
+        : { name:"Procore, your account", use:"Every Project Tool", status:["neg","Disconnected"], detail:"Your Procore authorization has expired. Approved drafts can’t write back to Procore until you reconnect.", action:"Reconnect" },
+    { name:"Procore Project Management", use:"RFIs, Submittals, Drawings, Specifications, Meetings, Correspondence", status:["pos", corp ? "Read only" : "Read and write through approvals"], detail:"Open items, the submittal schedule and drop-dead dates, drawing revisions waiting for review, and meeting action items." },
+    { name:"Procore Schedule", use:"Master Schedule, Lookahead, Change Requests", status:["pos","Read only"], detail:"Milestones against the baseline, the 3-week lookahead and pending schedule change requests. The schedule itself stays in your scheduling software." },
+    { name:"Procore Quality and Safety", use:"Inspections, Observations, Punch List, Incidents, Action Plans", status:["pos", corp ? "Read only" : "Read and write through approvals"], detail:"Deficient inspection items, punch status by building, open safety observations and incident follow-up." },
+    { name:"Procore Field Productivity", use:"Daily Log, T&M Tickets", status:["pos","Read only"], detail:"Every daily log section, missing logs, and T&M tickets waiting for a GC signature." },
+    { name:"Procore Financials and Pay", use:"Change Events, Commitments, Invoicing, Lien Waivers, Prime Contract, Budget", status:["pos", corp ? "Read only" : "Read and write through approvals"], detail:"The change pipeline from RFQ to commitment change order, insurance compliance, subcontractor invoices with lien waiver holds, and the owner pay app." },
     { name:"Sage", use:"Job Cost, Commitments, Invoices, Retainage", status:["warn","Needs decision"], detail:"Confirm the system of record before the connector is built: Sage Intacct (2026 Manual) or Sage 300 (job descriptions)." },
     { name:"SmartPM", use:"Schedule Analytics", status:["pos","Connected, read only"], detail:"Forecasted completion dates and schedule quality." },
     { name:"Bridgit", use:"Resource Schedule", status:["warn","Cleanup required"], detail:"Remove 0.01% placeholders and over-100% bookings before using it for capacity planning." },
@@ -3844,7 +5059,7 @@ function renderDrawerFoot(item){
 function refreshAfterChange(id){
   if (!state.data) return;
   renderNav();
-  if (["approvals","today","activity","project","correspondence"].includes(state.view)) renderMain();
+  if (["approvals","today","activity","project","correspondence","items"].includes(state.view)) renderMain();
   if (state.openId === id) renderDrawer();
 }
 
@@ -4004,6 +5219,31 @@ document.addEventListener("click", async e => {
       break;
     }
     case "open-project": openProject(el.dataset.key); break;
+    case "open-item-home": {
+      const h = ITEM_HOME[el.dataset.tool] || ["overview", null];
+      openProject(el.dataset.key, h[0], h[1]);
+      break;
+    }
+    case "items-for":
+      state.filters.iProject = el.dataset.key || "all";
+      go("items");
+      break;
+    case "proj-section":
+      state.projectSection = el.dataset.sec;
+      renderMain();
+      { const t = $(`#sec-${el.dataset.sec}`); if (t) { try { t.focus({ preventScroll:true }); } catch(_) { t.focus(); } } }
+      { const tabs = $(".sec-tabs"); if (tabs && tabs.getBoundingClientRect().top < 80) window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 90 }); }
+      break;
+    case "proj-sub": {
+      state.subTab[el.dataset.group] = el.dataset.tab;
+      const p = state.data && state.data.projects.find(x => x.key === state.projectKey);
+      const host = $("#subHost");
+      if (p && host){
+        host.innerHTML = subPanelHtml(p, el.dataset.group, el.dataset.tab);
+        const t = $(`#sub-${el.dataset.tab}`); if (t) t.focus();
+      }
+      break;
+    }
     case "external":     break;   /* plain link inside a clickable card: let the browser open it */
     case "open-item":  openDrawer(el.dataset.id, el); break;
     case "close-drawer": closeDrawer(); break;
@@ -4011,17 +5251,6 @@ document.addEventListener("click", async e => {
       state.filters[el.dataset.key] = el.dataset.value;
       renderMain();
       break;
-    case "proj-tab": {
-      state.projectTab = el.dataset.tab;
-      const p = state.data && state.data.projects.find(x => x.key === state.projectKey);
-      const host = $("#procorePanel");
-      if (p && host){
-        host.innerHTML = procorePanelHtml(p);
-        const t = $(`#ptab-${state.projectTab}`);
-        if (t) t.focus();
-      }
-      break;
-    }
     case "gallery-prev":
     case "gallery-next": {
       const g = galleryCache[state.projectKey];
@@ -4121,6 +5350,7 @@ document.addEventListener("change", e => {
       : "Confirm each point above to enable approval.";
   }
   if (t.id === "qType"){ state.filters.qType = t.value; renderMain(); }
+  if (t.id === "iTool"){ state.filters.iTool = t.value; renderMain(); }
   if (t.id === "askProject"){ state.askProject = t.value; renderMain(); }
   if (t.id === "corrProject" && state.corrForm){
     state.corrForm.project = t.value;
